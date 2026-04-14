@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Scrum — ARKEY</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0f0f0f;--surface:#181818;--surface2:#222;--border:#2e2e2e;
+    --accent:#d4a843;--accent2:#e8c97a;
+    --red:#e05252;--green:#52c97a;--yellow:#e0b652;--blue:#5291e0;
+    --muted:#666;--text:#e8e8e8;--text2:#aaa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;min-height:100vh;}
+  header{padding:26px 30px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;background:linear-gradient(135deg,#181818,#111);}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;letter-spacing:-1px;color:var(--accent);}
+  .logo span{color:var(--text2);font-weight:400;font-size:11px;display:block;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;}
+  .header-meta{text-align:right;color:var(--text2);font-size:12px;}
+  .header-meta strong{display:block;color:var(--accent2);font-size:13px;margin-bottom:2px;}
+  nav{display:flex;gap:4px;padding:10px 30px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:wrap;}
+  .tab-btn{background:none;border:1px solid var(--border);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;white-space:nowrap;transition:all .2s;}
+  .tab-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .tab-btn.active{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600;}
+  main{padding:26px 30px;max-width:1400px;}
+  .day-block{display:none;}.day-block.active{display:block;}
+  .day-header{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:20px;color:var(--text);display:flex;align-items:center;gap:12px;}
+  .day-header::after{content:'';flex:1;height:1px;background:var(--border);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-bottom:24px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .card-header{padding:11px 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border);}
+  .avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;flex-shrink:0;}
+  .av-gabriel{background:#2a3a5c;color:#7eaaff;}.av-flaviana{background:#3a2a5c;color:#c47eff;}
+  .av-helena{background:#2a4a35;color:#7edda0;}.av-rodrigo{background:#4a2a2a;color:#ff8f7e;}.av-daniele{background:#4a3a2a;color:#ffc07e;}
+  .card-name{font-family:'Syne',sans-serif;font-weight:600;font-size:12px;}.card-role{font-size:11px;color:var(--text2);}
+  .card-body{padding:13px 15px;}
+  .section-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+  .lbl-ontem{color:var(--blue);}.lbl-hoje{color:var(--green);}.lbl-block{color:var(--red);}
+  .dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+  .dot-ontem{background:var(--blue);}.dot-hoje{background:var(--green);}.dot-block{background:var(--red);}
+  ul.items{list-style:none;margin-bottom:11px;}
+  ul.items li{padding:3px 0 3px 11px;position:relative;color:var(--text2);font-size:12px;border-bottom:1px solid #1e1e1e;}
+  ul.items li::before{content:'–';position:absolute;left:0;color:var(--muted);}
+  ul.items li:last-child{border-bottom:none;}
+  .block-item{background:#2a1a1a;border:1px solid #3d2020;border-radius:6px;padding:5px 9px;margin-bottom:5px;font-size:11px;color:#e07070;display:flex;gap:6px;align-items:flex-start;}
+  .block-item::before{content:'⚠';flex-shrink:0;}
+  .no-data{color:var(--muted);font-size:12px;font-style:italic;margin-bottom:11px;}
+  .quality-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .quality-header{padding:16px 20px;background:linear-gradient(90deg,#1e1a0f,#181818);border-bottom:1px solid var(--border);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--accent);}
+  .quality-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+  .quality-card{padding:16px 20px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .q-name{font-family:'Syne',sans-serif;font-weight:600;font-size:12px;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+  .score-bar-wrap{margin-bottom:9px;}
+  .score-label{font-size:11px;color:var(--text2);display:flex;justify-content:space-between;margin-bottom:3px;}
+  .score-bar{height:4px;background:var(--border);border-radius:3px;overflow:hidden;}
+  .score-fill{height:100%;border-radius:3px;}
+  .score-high{background:var(--green);}.score-mid{background:var(--yellow);}.score-low{background:var(--red);}
+  .q-notes{font-size:11px;color:var(--text2);list-style:none;}
+  .q-notes li{margin-bottom:3px;padding-left:13px;position:relative;}
+  .q-notes li::before{content:'→';position:absolute;left:0;color:var(--accent);}
+  .imp-panel{background:#1a1212;border:1px solid #3d2020;border-radius:12px;overflow:hidden;}
+  .imp-header{padding:12px 16px;background:#221515;border-bottom:1px solid #3d2020;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--red);}
+  .imp-body{padding:13px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px;}
+  .imp-item{background:#2a1515;border:1px solid #4a2020;border-radius:7px;padding:9px 13px;font-size:12px;}
+  .imp-item .who{font-size:10px;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+  .imp-item .what{color:#e08080;}
+  .summary-bar{display:flex;gap:9px;margin-bottom:22px;flex-wrap:wrap;}
+  .stat-chip{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 13px;display:flex;align-items:center;gap:7px;}
+  .stat-num{font-family:'Syne',sans-serif;font-weight:700;font-size:19px;}
+  .stat-lbl{color:var(--text2);font-size:11px;}
+  .c-blue{color:var(--blue);}.c-red{color:var(--red);}.c-green{color:var(--green);}.c-yellow{color:var(--yellow);}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="logo"><span>Daily Scrum</span>ARKEY</div></div>
+  <div class="header-meta"><strong>Período analisado</strong>26/03 → 10/04/2026</div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+// ══════════════════════════════════════════════════
+// DADOS
+// ══════════════════════════════════════════════════
+var people = {
+  gabriel:  {name:'Gabriel Carminati',initials:'GC',avClass:'av-gabriel',role:'Coordenação / Projetos'},
+  flaviana: {name:'Flaviana',         initials:'FL',avClass:'av-flaviana',role:'Adm. Contratual / Gestão Doc.'},
+  helena:   {name:'Helena Müller',    initials:'HM',avClass:'av-helena',  role:'Engenharia de Obra'},
+  rodrigo:  {name:'Rodrigo Farias',   initials:'RF',avClass:'av-rodrigo', role:'Medições'},
+  daniele:  {name:'Daniele Rosa',     initials:'DR',avClass:'av-daniele', role:'Coord. Interna'},
+};
+
+var days = [
+  {id:'d26mar',label:'26/03',fullDate:'Quarta-feira, 26/03/2026',members:[
+    {person:'gabriel', ontem:['Correções e atualização de checklist (BR3)','Cobrança de prazos com fornecedores (BR3)','Fotos no checklist (parcial)','Início de paginação de telha (Jonas)','RDOs atrasados (BR3)'],hoje:['Paginação de telhas (Jonas)','Cobranças e dúvidas gerais (BR3)','Levantamento de aporte mensal (Jayme)','Visita BR3 Domus – conferência fotográfica'],bloqueios:[]},
+    {person:'flaviana',ontem:['Lançamento de cotação de lona no Vobi','Organizar planilha de resumo de compras','Preenchimento de diário de obra','Conversa com mão de obra sobre pilar embarrigado'],hoje:['Acompanhamento de execução de contrapiso','Diário de obra'],bloqueios:['Falta nova equipe de mão de obra para instalar steel','Definição de solução para apoio de painéis','Autorização para fornecedor de pedra de contenção','Protocolo FUNAT sem resposta (Valcir / Mundo Steel)']},
+  ]},
+  {id:'d31mar',label:'31/03',fullDate:'Terça-feira, 31/03/2026',members:[
+    {person:'gabriel', ontem:['Paginação de telhas','Visita BR3','Visita Jonas','Atualização planilha BR3 (parcial)'],hoje:['Planilha BR3','Cobrar Pacheco','Visita BR3 (fotos pendentes)','RDOs do dia anterior'],bloqueios:[]},
+    {person:'flaviana',ontem:['Paginação de telhas Gilberto'],hoje:['Revisão de acontecimentos/decisões obra Gilberto','Emissão de notas fiscais','Digitalização de fichas e atualização no Drive','Limpeza da máquina de café'],bloqueios:[]},
+  ]},
+  {id:'d06abr',label:'06/04',fullDate:'Segunda-feira, 06/04/2026',members:[
+    {person:'gabriel', ontem:[],hoje:['Mudança em Florianópolis','Revisão de checklist BR3','Atualização BR3','Solicitações de compra Jayme','Quantitativo de materiais Jayme','Montar apresentação semanal BR3','Aporte Jayme (verificar)'],bloqueios:[]},
+    {person:'flaviana',ontem:[],hoje:['Pedido de ligação na CELESC','Acompanhamento de declaração de APP – Valcir','Criação de template de Registro de Pendência','Criação de template de Registro de Ocorrência','Preenchimento de Registros (grupo Adm Contratual)'],bloqueios:[]},
+    {person:'helena',  ontem:[],hoje:['Visita nas obras','Analisar projetos e planejamentos no Vobi','Informar registros no grupo de Adm Contratual','Realizar diário de obras'],bloqueios:[],obs:'Daily enviada no mesmo dia, sem relato de ontem.'},
+    {person:'rodrigo', ontem:[],hoje:['Lançamento de medições (a tarde)'],bloqueios:[],obs:'Mensagem muito sumária, sem ontem/bloqueios.'},
+  ]},
+  {id:'d07abr',label:'07/04',fullDate:'Terça-feira, 07/04/2026',members:[
+    {person:'gabriel', ontem:[],hoje:['Treinamento interno (Dani)','Croqui Gladis','Cobrança de evoluções da DX + checklist'],bloqueios:[],obs:'Sem relato do dia anterior.'},
+    {person:'flaviana',ontem:['Pedido de ligação na CELESC','Acompanhamento de APP – Valcir','Criação de template de Registro de Pendência','Criação de template de Registro de Ocorrência','Preenchimento de Registros'],hoje:['Acompanhamento de declaração de APP – Valcir','Preenchimento de Registros'],bloqueios:['Falta de complementos nos Registros – sendo solicitado conforme preenchimento']},
+    {person:'helena',  ontem:['Visita nas obras','Analisar projetos e planejamentos no Vobi','Informar registros no grupo de Adm Contratual','Realizar diário de obras','Lançamento de solicitações de compras'],hoje:['Visita nas obras','Analisar projetos e planejamentos no Vobi','Informar registros no grupo de Adm Contratual','Realizar diário de obras','Calcular metragem de pedra para contenção (Gilberto)','Realizar cotações','Realizar medições no Vobi'],bloqueios:['Precisa de treinamento para realizar medições no sistema']},
+  ]},
+  {id:'d08abr',label:'08/04',fullDate:'Quarta-feira, 08/04/2026',members:[
+    {person:'gabriel', ontem:[],hoje:['Croqui Jayme','Visita nas obras (manhã)','Atualização de checklist','Quantitativo de materiais hidráulicos (Jayme)','Estudo e atualização de cronogramas (geral)'],bloqueios:[],obs:'Sem relato do dia anterior. Daniele confirmou conclusão das tarefas de 07/04.'},
+    {person:'flaviana',ontem:['Acompanhamento de APP – Valcir (sem avanço)','Preenchimento de Registros'],hoje:['Acompanhamento de APP – Valcir (sem avanço)','Preenchimento de Registros'],bloqueios:['Falta de complementos nos Registros – sendo solicitado conforme preenchimento']},
+    {person:'helena',  ontem:['Visita nas obras','Realizar diário de obras','Informar registros no grupo de Adm Contratual','Calculado metragem de pedra para contenção (Gilberto)','Realizado cotações','Realizado medições no Vobi','Vistoria checklist BR3 e passado pendências ao Gabriel'],hoje:['Visita nas obras','Informar registros no grupo de Adm Contratual','Realizar diário de obras','Solicitar compra: areia, material elétrico e hidráulico','Realizar cotações'],bloqueios:[]},
+    {person:'daniele', ontem:['Treinamento interno (Dani)','Croqui Gladis','Cobrança de evoluções da DX + checklist'],hoje:[],bloqueios:[],obs:'Confirmou conclusão das tarefas de Gabriel do 07/04.'},
+  ]},
+  {id:'d09abr',label:'09/04',fullDate:'Quinta-feira, 09/04/2026',members:[
+    {person:'gabriel', ontem:['Croqui contrapiso (Jayme)','Medição da civil (Jayme)','Aporte mensal (parcial)','Visitas nas obras','Início BR3 APxpress'],hoje:['Término do aporte mensal (Jayme)','Estudo/atualizações de cronograma','Croqui de contrapiso para rampa (Jayme)','Atualização de checklist BR3 (se der tempo)'],bloqueios:['Croqui da rampa: precisa do desnível das baldrames e definição dos níveis']},
+    {person:'flaviana',ontem:['Acompanhamento de APP – Valcir (sem avanço)','Preenchimento de Registros (contínuo)'],hoje:['Revisão de notas fiscais no Vobi – Gladis e Jayme'],bloqueios:['Dificuldade em encontrar as notas fiscais']},
+    {person:'helena',  ontem:['Visita nas obras','Realizar diário de obras','Informar registros no grupo de Adm Contratual','Solicitações de compras: brita, régua, hidráulica e tijolo','Cotações: brita, régua, hidráulica e tijolo','Acompanhar Jaison eletricista (obra Jayme – tarde)','Levantar informações para aporte do Jayme'],hoje:['Visita nas obras','Realizar diário de obras','Compra de brita, régua de requadro e tijolo','Finalizar ficha de verificação – contrapiso Jonas','Reunião Semanal','Medições no Vobi'],bloqueios:['Pagamento da brita do Jayme','Decisão de fornecedor da régua de requadro','Aguardando retorno dos orçamentos de hidráulica e tijolo']},
+  ]},
+];
+
+var qualityData = [
+  {person:'gabriel', scores:{estrutura:70,clareza:65,bloqueios:40,consistencia:55},notes:['Frequentemente omite o relato de "Ontem"','Usa expressões vagas como "ta quase" e "se der tempo"','Bom nível de detalhamento nas tarefas','Bloqueios raramente identificados formalmente']},
+  {person:'flaviana',scores:{estrutura:85,clareza:78,bloqueios:90,consistencia:88},notes:['Melhor padrão estrutural da equipe','Sempre indica travamentos com clareza','Status de tarefas sem avanço é bem sinalizado','Poderia detalhar mais o que foi efetivamente executado']},
+  {person:'helena',  scores:{estrutura:92,clareza:80,bloqueios:75,consistencia:90},notes:['Melhor aderência ao formato Ontem/Hoje/Impedimentos','Evolução visível ao longo do período','Tarefas muito similares entre dias (rotina operacional)','Identificou impedimento de capacitação – boa prática']},
+];
+
+var synthesis = [
+  {label:'26/03',fullDate:'Quarta-feira, 26/03/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Paginação de telhas (Jonas)',s:'done'},{task:'Cobranças e dúvidas gerais (BR3)',s:'nc'},{task:'Levantamento de aporte mensal (Jayme)',s:'nc'},{task:'Visita BR3 Domus – conferência fotográfica',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Acompanhamento de execução de contrapiso',s:'nc'},{task:'Diário de obra',s:'done'}]},
+   ],bloqueios:[{who:'Flaviana',text:'Falta nova equipe de mão de obra para instalar steel'},{who:'Flaviana',text:'Definição de solução para apoio de painéis'},{who:'Flaviana',text:'Autorização para fornecedor de pedra de contenção'},{who:'Flaviana',text:'Protocolo FUNAT sem resposta (Valcir / Mundo Steel)'}]},
+
+  {label:'31/03',fullDate:'Terça-feira, 31/03/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Planilha BR3',s:'partial'},{task:'Cobrar Pacheco',s:'nc'},{task:'Visita BR3 (fotos pendentes)',s:'done'},{task:'RDOs do dia anterior',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Revisão de acontecimentos/decisões obra Gilberto',s:'nc'},{task:'Emissão de notas fiscais',s:'nc'},{task:'Digitalização de fichas e atualização no Drive',s:'nc'},{task:'Limpeza da máquina de café',s:'nc'}]},
+   ],bloqueios:[]},
+
+  {label:'06/04',fullDate:'Segunda-feira, 06/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Mudança em Florianópolis',s:'nc'},{task:'Revisão de checklist BR3',s:'done'},{task:'Atualização BR3',s:'done'},{task:'Solicitações de compra Jayme',s:'done'},{task:'Quantitativo de materiais Jayme',s:'nc'},{task:'Montar apresentação semanal BR3',s:'nc'},{task:'Aporte Jayme',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Pedido de ligação na CELESC',s:'done'},{task:'Acompanhamento de declaração de APP – Valcir',s:'done'},{task:'Criação de template de Registro de Pendência',s:'done'},{task:'Criação de template de Registro de Ocorrência',s:'done'},{task:'Preenchimento de Registros (grupo Adm Contratual)',s:'done'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Analisar projetos e planejamentos no Vobi',s:'done'},{task:'Informar registros no grupo de Adm Contratual',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Lançamento de solicitações de compras',s:'done'}]},
+   ],bloqueios:[]},
+
+  {label:'07/04',fullDate:'Terça-feira, 07/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Treinamento interno (Dani)',s:'done'},{task:'Croqui Gladis',s:'partial'},{task:'Cobrança de evoluções da DX + checklist',s:'done'}]},
+     {person:'flaviana',tasks:[{task:'Acompanhamento de APP – Valcir',s:'done'},{task:'Preenchimento de Registros',s:'done'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Analisar projetos e planejamentos no Vobi',s:'done'},{task:'Informar registros no grupo de Adm Contratual',s:'nc'},{task:'Realizar diário de obras',s:'done'},{task:'Calcular metragem de pedra para contenção (Gilberto)',s:'done'},{task:'Realizar cotações',s:'done'},{task:'Realizar medições no Vobi',s:'done'}]},
+   ],bloqueios:[{who:'Flaviana',text:'Falta de complementos nos Registros de Ocorrências/Mudanças/Decisão/Pendências'},{who:'Helena',text:'Precisa de treinamento para realizar medições no sistema'}]},
+
+  {label:'08/04',fullDate:'Quarta-feira, 08/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Croqui Jayme',s:'done'},{task:'Visita nas obras (manhã)',s:'done'},{task:'Atualização de checklist',s:'done'},{task:'Quantitativo de materiais hidráulicos (Jayme)',s:'nc'},{task:'Estudo e atualização de cronogramas (geral)',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Acompanhamento de APP – Valcir (sem avanço)',s:'done'},{task:'Preenchimento de Registros',s:'done'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Informar registros no grupo de Adm Contratual',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Solicitar compra: areia, material elétrico e hidráulico',s:'done'},{task:'Realizar cotações',s:'done'}]},
+   ],bloqueios:[{who:'Flaviana',text:'Falta de complementos nos Registros – sendo solicitado conforme preenchimento'}]},
+
+  {label:'09/04',fullDate:'Quinta-feira, 09/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Término do aporte mensal (Jayme)',s:'nc'},{task:'Estudo/atualizações de cronograma',s:'partial'},{task:'Croqui de contrapiso para rampa (Jayme)',s:'nc'},{task:'Início BR3 APxpress',s:'done'},{task:'Atualização de checklist BR3',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Revisão de notas fiscais no Vobi – Gladis e Jayme',s:'nc'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Compra de brita, régua de requadro e tijolo',s:'nc'},{task:'Finalizar ficha de verificação – contrapiso Jonas',s:'nc'},{task:'Reunião Semanal',s:'nc'},{task:'Medições no Vobi',s:'nc'}]},
+   ],bloqueios:[{who:'Gabriel',text:'Croqui da rampa: precisa do desnível das baldrames e definição dos níveis'},{who:'Flaviana',text:'Dificuldade em encontrar as notas fiscais'},{who:'Helena',text:'Pagamento da brita do Jayme pendente'},{who:'Helena',text:'Decisão de fornecedor da régua de requadro'},{who:'Helena',text:'Aguardando retorno dos orçamentos de hidráulica e tijolo'}]},
+];
+
+var draggedTasks = [
+  {person:'gabriel', task:'Aporte mensal (Jayme)',              previsto:'26/03',resolucao:'09/04',dias:9},
+  {person:'gabriel', task:'Planilha BR3',                       previsto:'31/03',resolucao:'06/04',dias:4},
+  {person:'gabriel', task:'RDOs atrasados / do dia anterior',   previsto:'26/03',resolucao:'31/03',dias:3},
+  {person:'flaviana',task:'Acompanhamento APP – Valcir (sem avanço)',previsto:'06/04',resolucao:null,dias:4},
+  {person:'flaviana',task:'Preenchimento de Registros (falta info complementar)',previsto:'07/04',resolucao:null,dias:3},
+  {person:'gabriel', task:'Croqui Gladis',                      previsto:'07/04',resolucao:'08/04',dias:1},
+  {person:'gabriel', task:'Estudo/atualização de cronogramas',  previsto:'08/04',resolucao:'09/04',dias:1},
+  {person:'helena',  task:'Ficha de verificação – contrapiso Jonas',previsto:'09/04',resolucao:null,dias:1},
+];
+
+var recurringBlocks = [
+  {text:'APP Valcir – declaração sem resposta/avanço',           days:['06/04','07/04','08/04','09/04'],who:'Flaviana',count:4},
+  {text:'Falta de complementos nos Registros de Ocorrências',    days:['07/04','08/04'],who:'Flaviana',count:2},
+  {text:'Compras/pagamentos pendentes (brita, régua, hidráulica)',days:['09/04','10/04'],who:'Helena',count:2},
+];
+
+var memberStats = {
+  gabriel:  {total:26,done:9, partial:5,noConfirm:12,dragged:5,impedimentos:1},
+  flaviana: {total:14,done:9, partial:0,noConfirm:5, dragged:2,impedimentos:8},
+  helena:   {total:21,done:14,partial:0,noConfirm:7, dragged:1,impedimentos:3},
+};
+
+// ══════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════
+function pct(v,t){return t===0?0:Math.round(v/t*100);}
+function scoreClass(v){return v>=70?'score-high':v>=40?'score-mid':'score-low';}
+
+function sIcon(s){
+  if(s==='done')    return '<span style="color:var(--green)">&#10003;</span>';
+  if(s==='partial') return '<span style="color:var(--yellow)">~</span>';
+  return '<span style="color:#444">&#8212;</span>';
+}
+function sLabel(s){
+  if(s==='done')    return '<span style="color:var(--green);font-size:10px;font-weight:600;white-space:nowrap">CUMPRIDO</span>';
+  if(s==='partial') return '<span style="color:var(--yellow);font-size:10px;font-weight:600;white-space:nowrap">PARCIAL</span>';
+  return '<span style="color:#555;font-size:10px;font-weight:600;white-space:nowrap">SEM CONFIRM.</span>';
+}
+
+function donut(done,partial,noConf,sz){
+  sz=sz||80; var tot=done+partial+noConf; if(!tot) return '';
+  var r=sz/2-7, c=2*Math.PI*r, off=0, out='<svg width="'+sz+'" height="'+sz+'" style="flex-shrink:0">';
+  function arc(val,color){var d=val/tot*c;out+='<circle cx="'+(sz/2)+'" cy="'+(sz/2)+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="8" stroke-dasharray="'+d+' '+(c-d)+'" stroke-dashoffset="'+(-off/tot*c)+'" transform="rotate(-90 '+(sz/2)+' '+(sz/2)+')" />';off+=val;}
+  arc(done,'#52c97a');arc(partial,'#e0b652');arc(noConf,'#2a2a2a');
+  return out+'</svg>';
+}
+
+// ══════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════════════════
+function renderCard(m){
+  var p=people[m.person];
+  var h='<div class="card"><div class="card-header"><div class="avatar '+p.avClass+'">'+p.initials+'</div><div><div class="card-name">'+p.name+'</div><div class="card-role">'+p.role+'</div></div></div><div class="card-body">';
+  h+='<div class="section-label lbl-ontem"><span class="dot dot-ontem"></span>Ontem</div>';
+  h+=m.ontem&&m.ontem.length?'<ul class="items">'+m.ontem.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>':'<p class="no-data">Não informado</p>';
+  h+='<div class="section-label lbl-hoje"><span class="dot dot-hoje"></span>Hoje</div>';
+  h+=m.hoje&&m.hoje.length?'<ul class="items">'+m.hoje.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>':'<p class="no-data">Não informado</p>';
+  if(m.bloqueios&&m.bloqueios.length){h+='<div class="section-label lbl-block"><span class="dot dot-block"></span>Impedimentos</div>';h+=m.bloqueios.map(function(b){return '<div class="block-item">'+b+'</div>';}).join('');}
+  if(m.obs) h+='<p style="font-size:11px;color:#666;margin-top:8px;font-style:italic">&#128204; '+m.obs+'</p>';
+  return h+'</div></div>';
+}
+
+function renderQuality(){
+  var h='<div class="quality-section"><div class="quality-header">&#128202; Análise de Qualidade das Informações — Por Membro</div><div class="quality-grid">';
+  qualityData.forEach(function(q){
+    var p=people[q.person], ov=Math.round((q.scores.estrutura+q.scores.clareza+q.scores.bloqueios+q.scores.consistencia)/4);
+    h+='<div class="quality-card"><div class="q-name"><div class="avatar '+p.avClass+'" style="width:22px;height:22px;font-size:8px">'+p.initials+'</div>'+p.name+'<span style="margin-left:auto;font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:'+(ov>=70?'#52c97a':ov>=40?'#e0b652':'#e05252')+'">'+ov+'%</span></div>';
+    [['Estrutura (Ontem/Hoje/Bloqueio)',q.scores.estrutura],['Clareza das tarefas',q.scores.clareza],['Identificação de bloqueios',q.scores.bloqueios],['Consistência no período',q.scores.consistencia]].forEach(function(pair){
+      h+='<div class="score-bar-wrap"><div class="score-label"><span>'+pair[0]+'</span><span style="font-weight:600">'+pair[1]+'%</span></div><div class="score-bar"><div class="score-fill '+scoreClass(pair[1])+'" style="width:'+pair[1]+'%"></div></div></div>';
+    });
+    h+='<ul class="q-notes">'+q.notes.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ul></div>';
+  });
+  return h+'</div></div>';
+}
+
+function renderImpediments(){
+  var all=[];
+  days.forEach(function(d){d.members.forEach(function(m){if(m.bloqueios&&m.bloqueios.length) m.bloqueios.forEach(function(b){all.push({who:people[m.person].name,date:d.label,what:b});});});});
+  var h='<div class="imp-panel"><div class="imp-header">&#9888; Todos os Impedimentos do Período ('+all.length+' registrados)</div><div class="imp-body">';
+  all.forEach(function(b){h+='<div class="imp-item"><div class="who">'+b.who+' &middot; '+b.date+'</div><div class="what">'+b.what+'</div></div>';});
+  return h+'</div></div>';
+}
+
+function renderSynthesis(){
+  var h='';
+  synthesis.forEach(function(d){
+    var tot=0,dn=0,pt=0,nc=0;
+    d.rows.forEach(function(r){r.tasks.forEach(function(t){tot++;if(t.s==='done')dn++;else if(t.s==='partial')pt++;else nc++;});});
+    h+='<div style="margin-bottom:36px"><div class="day-header" style="font-size:16px">'+d.fullDate+'</div>';
+    h+='<div class="summary-bar" style="margin-bottom:14px">';
+    h+='<div class="stat-chip"><span class="stat-num" style="color:var(--green)">'+dn+'</span><span class="stat-lbl">Cumpridas</span></div>';
+    h+='<div class="stat-chip"><span class="stat-num" style="color:var(--yellow)">'+pt+'</span><span class="stat-lbl">Parciais</span></div>';
+    h+='<div class="stat-chip"><span class="stat-num" style="color:#555">'+nc+'</span><span class="stat-lbl">Sem confirm.</span></div>';
+    h+='<div class="stat-chip"><span class="stat-num c-blue">'+tot+'</span><span class="stat-lbl">Total</span></div>';
+    if(d.bloqueios.length) h+='<div class="stat-chip"><span class="stat-num c-red">'+d.bloqueios.length+'</span><span class="stat-lbl">Impedimentos</span></div>';
+    h+='</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;margin-bottom:12px">';
+    d.rows.forEach(function(r){
+      var p=people[r.person];
+      h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden"><div style="padding:8px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px"><div class="avatar '+p.avClass+'" style="width:22px;height:22px;font-size:8px">'+p.initials+'</div><span style="font-family:Syne,sans-serif;font-weight:600;font-size:12px">'+p.name+'</span></div><div style="padding:7px 13px">';
+      r.tasks.forEach(function(t){
+        h+='<div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid #1a1a1a">'+sIcon(t.s)+'<span style="font-size:12px;color:'+(t.s==='done'?'var(--text2)':t.s==='partial'?'#c8a840':'#555')+';flex:1">'+t.task+'</span>'+sLabel(t.s)+'</div>';
+      });
+      h+='</div></div>';
+    });
+    h+='</div>';
+    if(d.bloqueios.length){
+      h+='<div style="background:#1a1212;border:1px solid #3d2020;border-radius:8px;padding:9px;display:flex;flex-wrap:wrap;gap:7px">';
+      d.bloqueios.forEach(function(b){h+='<div style="background:#2a1515;border:1px solid #4a2020;border-radius:6px;padding:6px 11px;font-size:12px;min-width:160px;flex:1"><div style="font-size:10px;color:var(--red);font-weight:600;margin-bottom:2px">&#9888; '+b.who+'</div><div style="color:#e08080">'+b.text+'</div></div>';});
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  return h;
+}
+
+function renderDashboard(){
+  var keys=['gabriel','flaviana','helena'];
+  var totTotal=0,totDone=0,totPartial=0,totNoConf=0;
+  keys.forEach(function(k){var m=memberStats[k];totTotal+=m.total;totDone+=m.done;totPartial+=m.partial;totNoConf+=m.noConfirm;});
+  var totDrag=draggedTasks.length;
+  var avgD=(draggedTasks.reduce(function(a,t){return a+t.dias;},0)/totDrag).toFixed(1);
+  var totBlk=recurringBlocks.reduce(function(a,b){return a+b.count;},0);
+
+  var h='';
+
+  // KPIs
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px;margin-bottom:26px">';
+  var kpis=[
+    ['&#128203;','Tarefas planejadas',totTotal,'var(--blue)'],
+    ['&#10003;','Cumpridas',totDone,'var(--green)'],
+    ['~','Parciais',totPartial,'var(--yellow)'],
+    ['&#8212;','Sem confirmação',totNoConf,'#666'],
+    ['&#128200;','Taxa de cumprimento',pct(totDone,totTotal)+'%','var(--green)'],
+    ['&#9201;','Taxa de atraso',pct(totNoConf+totPartial,totTotal)+'%','var(--red)'],
+    ['&#128260;','Tarefas arrastaram',totDrag,'var(--yellow)'],
+    ['&#128197;','Média dias atraso',avgD,'var(--red)'],
+    ['&#128679;','Impedimentos totais',totBlk,'var(--red)'],
+  ];
+  kpis.forEach(function(k){
+    h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:13px 15px"><div style="font-size:15px;margin-bottom:5px">'+k[0]+'</div><div style="font-family:Syne,sans-serif;font-weight:800;font-size:22px;color:'+k[3]+';line-height:1">'+k[2]+'</div><div style="font-size:11px;color:var(--text2);margin-top:3px">'+k[1]+'</div></div>';
+  });
+  h+='</div>';
+
+  // Distribuição geral + por dia
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px">';
+
+  // donut geral
+  h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">';
+  h+='<div style="font-family:Syne,sans-serif;font-weight:700;font-size:13px;margin-bottom:13px;color:var(--accent)">Distribuição Geral</div>';
+  h+='<div style="display:flex;align-items:center;gap:18px">'+donut(totDone,totPartial,totNoConf,88)+'<div style="flex:1">';
+  [[totDone,'var(--green)','Cumpridas'],[totPartial,'var(--yellow)','Parciais'],[totNoConf,'#555','Sem confirmação']].forEach(function(row){
+    h+='<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:'+row[1]+';font-weight:600">'+row[2]+'</span><span style="color:var(--text2)">'+row[0]+' · '+pct(row[0],totTotal)+'%</span></div><div style="height:5px;background:var(--border);border-radius:3px;overflow:hidden"><div style="width:'+pct(row[0],totTotal)+'%;height:100%;background:'+row[1]+';border-radius:3px"></div></div></div>';
+  });
+  h+='</div></div></div>';
+
+  // por dia
+  h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px">';
+  h+='<div style="font-family:Syne,sans-serif;font-weight:700;font-size:13px;margin-bottom:13px;color:var(--accent)">Cumprimento por Dia</div>';
+  synthesis.forEach(function(d){
+    var tot=0,dn=0,pt=0;
+    d.rows.forEach(function(r){r.tasks.forEach(function(t){tot++;if(t.s==='done')dn++;else if(t.s==='partial')pt++;});});
+    var pc=pct(dn,tot);
+    h+='<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px"><span style="color:var(--text2)">'+d.label+'</span><span style="color:'+(pc>=70?'var(--green)':pc>=40?'var(--yellow)':'var(--red)')+';font-weight:600">'+dn+'/'+tot+' ('+pc+'%)</span></div><div style="height:7px;background:var(--border);border-radius:4px;overflow:hidden;display:flex"><div style="width:'+pct(dn,tot)+'%;background:var(--green)"></div><div style="width:'+pct(pt,tot)+'%;background:var(--yellow)"></div></div></div>';
+  });
+  h+='<div style="display:flex;gap:10px;margin-top:7px;font-size:10px;color:var(--text2)"><span style="color:var(--green)">&#9608;</span> Cumprido &nbsp;<span style="color:var(--yellow)">&#9608;</span> Parcial</div>';
+  h+='</div>';
+  h+='</div>';
+
+  // Por membro
+  h+='<div style="font-family:Syne,sans-serif;font-weight:700;font-size:15px;margin-bottom:13px;color:var(--text)">Produtividade por Membro</div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:13px;margin-bottom:26px">';
+  keys.forEach(function(key){
+    var m=memberStats[key], p=people[key];
+    var cr=pct(m.done,m.total), ar=pct(m.noConfirm+m.partial,m.total);
+    h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px">';
+    h+='<div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">'+donut(m.done,m.partial,m.noConfirm,58)+'<div><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><div class="avatar '+p.avClass+'" style="width:22px;height:22px;font-size:8px">'+p.initials+'</div><span style="font-family:Syne,sans-serif;font-weight:700;font-size:12px">'+p.name+'</span></div><div style="display:flex;gap:9px"><div style="text-align:center"><div style="font-family:Syne,sans-serif;font-weight:800;font-size:17px;color:'+(cr>=70?'var(--green)':cr>=50?'var(--yellow)':'var(--red)')+'">'+cr+'%</div><div style="font-size:10px;color:var(--text2)">cumprimento</div></div><div style="text-align:center"><div style="font-family:Syne,sans-serif;font-weight:800;font-size:17px;color:var(--red)">'+ar+'%</div><div style="font-size:10px;color:var(--text2)">atraso</div></div></div></div></div>';
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center;padding-top:9px;border-top:1px solid var(--border)"><div><div style="font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:var(--green)">'+m.done+'</div><div style="font-size:10px;color:var(--text2)">cumpridas</div></div><div><div style="font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:var(--yellow)">'+m.dragged+'</div><div style="font-size:10px;color:var(--text2)">arrastaram</div></div><div><div style="font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:var(--red)">'+m.impedimentos+'</div><div style="font-size:10px;color:var(--text2)">impedimentos</div></div></div>';
+    h+='</div>';
+  });
+  h+='</div>';
+
+  // Tarefas que arrastaram
+  h+='<div style="font-family:Syne,sans-serif;font-weight:700;font-size:15px;margin-bottom:13px;color:var(--text)">Tarefas que Arrastaram <span style="font-family:\'DM Sans\',sans-serif;font-weight:400;font-size:12px;color:var(--text2)">· ordenadas por dias de atraso</span></div>';
+  h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:26px">';
+  h+='<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 65px;padding:8px 15px;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)"><span>Tarefa</span><span>Responsável</span><span>Previsto</span><span>Resolução</span><span style="text-align:center">Atraso</span></div>';
+  draggedTasks.slice().sort(function(a,b){return b.dias-a.dias;}).forEach(function(t,i){
+    var p=people[t.person];
+    h+='<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 65px;padding:9px 15px;border-bottom:1px solid #1a1a1a;align-items:center;background:'+(i%2?'#141414':'transparent')+'"><span style="font-size:12px;color:var(--text2)">'+t.task+'</span><div style="display:flex;align-items:center;gap:5px"><div class="avatar '+p.avClass+'" style="width:18px;height:18px;font-size:7px">'+p.initials+'</div><span style="font-size:11px;color:var(--text2)">'+p.name.split(' ')[0]+'</span></div><span style="font-size:12px;color:var(--text2)">'+t.previsto+'</span><span style="font-size:12px;color:'+(t.resolucao?'var(--green)':'var(--red)')+'">'+( t.resolucao||'Em aberto')+'</span><div style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;font-family:Syne,sans-serif;background:'+(t.dias>=4?'#3d2020':t.dias>=2?'#3d3020':'#1e2a1e')+';color:'+(t.dias>=4?'var(--red)':t.dias>=2?'var(--yellow)':'var(--green)')+'">'+t.dias+'d</span></div></div>';
+  });
+  h+='</div>';
+
+  // Impedimentos recorrentes
+  h+='<div style="font-family:Syne,sans-serif;font-weight:700;font-size:15px;margin-bottom:13px;color:var(--text)">Impedimentos Recorrentes <span style="font-family:\'DM Sans\',sans-serif;font-weight:400;font-size:12px;color:var(--text2)">· mesmo bloqueio em múltiplos dias</span></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px">';
+  recurringBlocks.forEach(function(b){
+    var p=null; Object.values(people).forEach(function(pp){if(pp.name.startsWith(b.who)) p=pp;});
+    h+='<div style="background:#1a1212;border:1px solid #3d2020;border-radius:10px;padding:13px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px"><div style="display:flex;align-items:center;gap:7px">'+(p?'<div class="avatar '+p.avClass+'" style="width:20px;height:20px;font-size:8px">'+p.initials+'</div>':'')+'<span style="font-size:11px;color:var(--red);font-weight:600">'+b.who+'</span></div><span style="background:#3d2020;color:var(--red);font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;font-family:Syne,sans-serif">'+b.count+' dias</span></div><div style="font-size:12px;color:#e08080;line-height:1.5;margin-bottom:9px">'+b.text+'</div><div style="display:flex;gap:5px;flex-wrap:wrap">'+b.days.map(function(d){return '<span style="background:#2a1515;border:1px solid #4a2020;border-radius:5px;padding:2px 7px;font-size:10px;color:#c06060">'+d+'</span>';}).join('')+'</div></div>';
+  });
+  h+='</div>';
+
+  return h;
+}
+
+// ══════════════════════════════════════════════════
+// DOM BUILD — ordem: blocos primeiro, nav depois
+// ══════════════════════════════════════════════════
+var nav  = document.getElementById('nav');
+var main = document.getElementById('main');
+
+// Dashboard
+var dashBlock=document.createElement('div'); dashBlock.className='day-block active'; dashBlock.id='ddash';
+dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 10/04/2026</div>'+renderDashboard();
+main.appendChild(dashBlock);
+
+// Impedimentos
+var allBlock=document.createElement('div'); allBlock.className='day-block'; allBlock.id='dall';
+allBlock.innerHTML='<div class="day-header">Todos os Impedimentos do Período</div>'+renderImpediments();
+main.appendChild(allBlock);
+
+// Síntese
+var synthBlock=document.createElement('div'); synthBlock.className='day-block'; synthBlock.id='dsynth';
+synthBlock.innerHTML='<div class="day-header">Síntese — Planejado vs. Cumprido</div><div style="font-size:12px;color:var(--text2);margin-bottom:22px;display:flex;gap:16px;flex-wrap:wrap"><span>&#10003; <strong style="color:var(--green)">Cumprido</strong></span><span>~ <strong style="color:var(--yellow)">Parcial</strong></span><span>&#8212; <strong style="color:#555">Sem confirmação</strong></span></div>'+renderSynthesis();
+main.appendChild(synthBlock);
+
+// Qualidade
+var qBlock=document.createElement('div'); qBlock.className='day-block'; qBlock.id='dquality';
+qBlock.innerHTML='<div class="day-header">Análise de Qualidade das Informações</div>'+renderQuality()+'<div style="margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px"><div style="font-family:Syne,sans-serif;font-weight:700;font-size:13px;color:var(--accent);margin-bottom:12px">&#128203; Pontos de Atenção por Membro</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">'+[['Gabriel','Frequentemente omite o relato de "Ontem". Evitar expressões de incerteza como "se der tempo" — prefira registrar como impedimento.'],['Flaviana','Melhor da equipe em sinalizar bloqueios. Descrever mais o que foi efetivamente executado, não apenas o acompanhamento.'],['Helena','Ótima aderência ao formato. Quando as tarefas forem rotineiras, sinalizar variações ou pontos de atenção do dia.'],['Geral','O horário limite de 9h30 precisa ser respeitado. Bloqueios devem sempre indicar de quem depende a resolução.']].map(function(row){return '<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:13px"><div style="font-family:Syne,sans-serif;font-weight:600;font-size:12px;color:var(--accent);margin-bottom:5px">'+row[0]+'</div><div style="font-size:12px;color:var(--text2);line-height:1.6">'+row[1]+'</div></div>';}).join('')+'</div></div>';
+main.appendChild(qBlock);
+
+// Daily por dia
+days.forEach(function(d){
+  var block=document.createElement('div'); block.className='day-block'; block.id=d.id;
+  var totalTasks=d.members.reduce(function(a,m){return a+(m.hoje?m.hoje.length:0);},0);
+  var totalBlocks=d.members.reduce(function(a,m){return a+(m.bloqueios?m.bloqueios.length:0);},0);
+  var noOntem=d.members.filter(function(m){return !m.ontem||!m.ontem.length;}).length;
+  block.innerHTML='<div class="day-header">'+d.fullDate+'</div><div class="summary-bar"><div class="stat-chip"><span class="stat-num c-blue">'+d.members.length+'</span><span class="stat-lbl">Membros<br>na daily</span></div><div class="stat-chip"><span class="stat-num c-green">'+totalTasks+'</span><span class="stat-lbl">Tarefas<br>planejadas</span></div><div class="stat-chip"><span class="stat-num c-red">'+totalBlocks+'</span><span class="stat-lbl">Impedimentos<br>identificados</span></div><div class="stat-chip"><span class="stat-num c-yellow">'+noOntem+'</span><span class="stat-lbl">Sem relato<br>de ontem</span></div></div><div class="grid">'+d.members.map(renderCard).join('')+'</div>';
+  main.appendChild(block);
+});
+
+// Editor block
+var editBlock=document.createElement('div'); editBlock.className='day-block'; editBlock.id='dedit';
+editBlock.innerHTML='<div class="day-header">&#9998; Editar Dados</div><div id="editor-root"></div>';
+main.appendChild(editBlock);
+
+// Nav
+[['&#127968; Dashboard','ddash',true],['&#9888; Impedimentos','dall',false],['&#128203; Síntese','dsynth',false],['&#128202; Qualidade','dquality',false],['&#9998; Editar Dados','dedit',false]].forEach(function(row){
+  var btn=document.createElement('button'); btn.className='tab-btn'+(row[2]?' active':''); btn.innerHTML=row[0]; btn.dataset.target=row[1]; nav.appendChild(btn);
+});
+days.forEach(function(d){
+  var btn=document.createElement('button'); btn.className='tab-btn'; btn.textContent=d.label; btn.dataset.target=d.id; nav.appendChild(btn);
+});
+
+// ── EDITOR ────────────────────────────────────────────────────────────────────
+function renderEditor() {
+  var root = document.getElementById('editor-root');
+  var S_OPTS = [{v:'done',l:'✅ Cumprido'},{v:'partial',l:'⚠️ Parcial'},{v:'nc',l:'— Sem confirmação'}];
+
+  var html = '<div style="display:flex;flex-direction:column;gap:28px">';
+
+  // Section 1: Synthesis statuses
+  html += '<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">';
+  html += '<div style="padding:14px 18px;background:linear-gradient(90deg,#1e1a0f,#181818);border-bottom:1px solid var(--border);font-family:Syne,sans-serif;font-weight:700;font-size:14px;color:var(--accent)">&#128203; Status das Tarefas — Planejado vs. Cumprido</div>';
+  html += '<div style="padding:16px 18px;display:flex;flex-direction:column;gap:20px">';
+
+  synthesis.forEach(function(d, di) {
+    html += '<div><div style="font-family:Syne,sans-serif;font-weight:700;font-size:13px;color:var(--accent2);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)">'+d.label+' — '+d.fullDate+'</div>';
+    html += '<div style="display:flex;flex-direction:column;gap:6px">';
+    d.rows.forEach(function(r, ri) {
+      var p = people[r.person];
+      html += '<div style="background:var(--surface2);border-radius:8px;padding:10px 14px">';
+      html += '<div style="font-family:Syne,sans-serif;font-weight:600;font-size:11px;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px"><div class="avatar '+p.avClass+'" style="width:18px;height:18px;font-size:7px">'+p.initials+'</div>'+p.name+'</div>';
+      r.tasks.forEach(function(t, ti) {
+        html += '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #1e1e1e">';
+        html += '<input type="text" data-type="synth-task" data-di="'+di+'" data-ri="'+ri+'" data-ti="'+ti+'" value="'+t.task.replace(/"/g,'&quot;')+'" style="flex:1;background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-family:DM Sans,sans-serif;font-size:12px;padding:4px 8px;">';
+        html += '<select data-type="synth-status" data-di="'+di+'" data-ri="'+ri+'" data-ti="'+ti+'" style="background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;padding:3px 6px;cursor:pointer">';
+        S_OPTS.forEach(function(o){ html += '<option value="'+o.v+'"'+(t.s===o.v?' selected':'')+'>'+o.l+'</option>'; });
+        html += '</select>';
+        html += '<button data-type="del-synth-task" data-di="'+di+'" data-ri="'+ri+'" data-ti="'+ti+'" style="background:#3d2020;border:none;color:var(--red);border-radius:5px;padding:3px 7px;cursor:pointer;font-size:12px">✕</button>';
+        html += '</div>';
+      });
+      html += '<button data-type="add-synth-task" data-di="'+di+'" data-ri="'+ri+'" style="margin-top:7px;background:none;border:1px dashed var(--border);color:var(--text2);border-radius:5px;padding:3px 10px;cursor:pointer;font-size:11px;width:100%">+ Adicionar tarefa</button>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  html += '</div></div>';
+
+  // Section 2: Dragged tasks
+  html += '<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">';
+  html += '<div style="padding:14px 18px;background:linear-gradient(90deg,#1e1a0f,#181818);border-bottom:1px solid var(--border);font-family:Syne,sans-serif;font-weight:700;font-size:14px;color:var(--accent)">&#128260; Tarefas que Arrastaram</div>';
+  html += '<div style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">';
+  draggedTasks.forEach(function(t, ti) {
+    var p = people[t.person];
+    html += '<div style="display:grid;grid-template-columns:2fr 100px 80px 80px 60px 30px;gap:6px;align-items:center;background:var(--surface2);border-radius:8px;padding:8px 12px">';
+    html += '<input type="text" data-type="drag-task" data-ti="'+ti+'" value="'+t.task.replace(/"/g,'&quot;')+'" style="background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:12px;padding:4px 8px;font-family:DM Sans,sans-serif">';
+    html += '<select data-type="drag-person" data-ti="'+ti+'" style="background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;padding:3px 5px">';
+    ['gabriel','flaviana','helena'].forEach(function(k){ html+='<option value="'+k+'"'+(t.person===k?' selected':'')+'>'+people[k].name.split(' ')[0]+'</option>'; });
+    html += '</select>';
+    html += '<input type="text" data-type="drag-previsto" data-ti="'+ti+'" value="'+t.previsto+'" placeholder="Previsto" style="background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;padding:4px 6px;font-family:DM Sans,sans-serif">';
+    html += '<input type="text" data-type="drag-resolucao" data-ti="'+ti+'" value="'+(t.resolucao||'')+'" placeholder="Resolução" style="background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;padding:4px 6px;font-family:DM Sans,sans-serif">';
+    html += '<input type="number" data-type="drag-dias" data-ti="'+ti+'" value="'+t.dias+'" min="1" style="background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:11px;padding:4px 5px;font-family:DM Sans,sans-serif;text-align:center">';
+    html += '<button data-type="del-drag" data-ti="'+ti+'" style="background:#3d2020;border:none;color:var(--red);border-radius:5px;padding:3px 7px;cursor:pointer;font-size:12px">✕</button>';
+    html += '</div>';
+  });
+  html += '<button data-type="add-drag" style="margin-top:4px;background:none;border:1px dashed var(--border);color:var(--text2);border-radius:6px;padding:6px;cursor:pointer;font-size:11px;width:100%">+ Adicionar tarefa arrastada</button>';
+  html += '</div></div>';
+
+  // Section 3: Member stats
+  html += '<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">';
+  html += '<div style="padding:14px 18px;background:linear-gradient(90deg,#1e1a0f,#181818);border-bottom:1px solid var(--border);font-family:Syne,sans-serif;font-weight:700;font-size:14px;color:var(--accent)">&#128101; Estatísticas por Membro</div>';
+  html += '<div style="padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">';
+  ['gabriel','flaviana','helena'].forEach(function(key) {
+    var m=memberStats[key], p=people[key];
+    html += '<div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px">';
+    html += '<div style="font-family:Syne,sans-serif;font-weight:600;font-size:12px;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:7px"><div class="avatar '+p.avClass+'" style="width:20px;height:20px;font-size:8px">'+p.initials+'</div>'+p.name+'</div>';
+    [['total','Total planejadas'],['done','Cumpridas'],['partial','Parciais'],['noConfirm','Sem confirmação'],['dragged','Arrastaram'],['impedimentos','Impedimentos']].forEach(function(pair){
+      html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1e1e1e"><label style="font-size:12px;color:var(--text2)">'+pair[1]+'</label><input type="number" data-type="stat" data-key="'+key+'" data-field="'+pair[0]+'" value="'+m[pair[0]]+'" min="0" style="width:60px;background:#111;border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:12px;padding:3px 6px;text-align:center;font-family:DM Sans,sans-serif"></div>';
+    });
+    html += '</div>';
+  });
+  html += '</div></div>';
+
+  // Save button
+  html += '<div style="display:flex;justify-content:flex-end;gap:10px">';
+  html += '<button id="btn-save-edit" style="background:var(--accent);border:none;color:#111;font-family:Syne,sans-serif;font-weight:700;font-size:13px;padding:10px 28px;border-radius:8px;cursor:pointer">&#10003; Salvar e Atualizar Dashboard</button>';
+  html += '</div>';
+  html += '</div>';
+
+  root.innerHTML = html;
+  bindEditorEvents();
+}
+
+function bindEditorEvents() {
+  var root = document.getElementById('editor-root');
+
+  root.addEventListener('click', function(e) {
+    var t = e.target;
+    var dt = t.dataset.type;
+
+    if (dt === 'del-synth-task') {
+      var di=+t.dataset.di, ri=+t.dataset.ri, ti=+t.dataset.ti;
+      synthesis[di].rows[ri].tasks.splice(ti,1);
+      renderEditor();
+    }
+    if (dt === 'add-synth-task') {
+      var di=+t.dataset.di, ri=+t.dataset.ri;
+      synthesis[di].rows[ri].tasks.push({task:'Nova tarefa',s:'nc'});
+      renderEditor();
+    }
+    if (dt === 'del-drag') {
+      draggedTasks.splice(+t.dataset.ti,1);
+      renderEditor();
+    }
+    if (dt === 'add-drag') {
+      draggedTasks.push({person:'gabriel',task:'Nova tarefa',previsto:'',resolucao:null,dias:1});
+      renderEditor();
+    }
+    if (t.id === 'btn-save-edit') {
+      saveEdits();
+    }
+  });
+}
+
+function saveEdits() {
+  var root = document.getElementById('editor-root');
+  // synth tasks
+  root.querySelectorAll('[data-type="synth-task"]').forEach(function(inp){
+    synthesis[+inp.dataset.di].rows[+inp.dataset.ri].tasks[+inp.dataset.ti].task = inp.value;
+  });
+  root.querySelectorAll('[data-type="synth-status"]').forEach(function(sel){
+    synthesis[+sel.dataset.di].rows[+sel.dataset.ri].tasks[+sel.dataset.ti].s = sel.value;
+  });
+  // dragged
+  root.querySelectorAll('[data-type="drag-task"]').forEach(function(inp){ draggedTasks[+inp.dataset.ti].task=inp.value; });
+  root.querySelectorAll('[data-type="drag-person"]').forEach(function(sel){ draggedTasks[+sel.dataset.ti].person=sel.value; });
+  root.querySelectorAll('[data-type="drag-previsto"]').forEach(function(inp){ draggedTasks[+inp.dataset.ti].previsto=inp.value; });
+  root.querySelectorAll('[data-type="drag-resolucao"]').forEach(function(inp){ draggedTasks[+inp.dataset.ti].resolucao=inp.value||null; });
+  root.querySelectorAll('[data-type="drag-dias"]').forEach(function(inp){ draggedTasks[+inp.dataset.ti].dias=+inp.value; });
+  // member stats
+  root.querySelectorAll('[data-type="stat"]').forEach(function(inp){ memberStats[inp.dataset.key][inp.dataset.field]=+inp.value; });
+
+  // Rebuild affected blocks
+  dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 10/04/2026</div>'+renderDashboard();
+  synthBlock.innerHTML='<div class="day-header">Síntese — Planejado vs. Cumprido</div><div style="font-size:12px;color:var(--text2);margin-bottom:22px;display:flex;gap:16px;flex-wrap:wrap"><span>&#10003; <strong style="color:var(--green)">Cumprido</strong></span><span>~ <strong style="color:var(--yellow)">Parcial</strong></span><span>&#8212; <strong style="color:#555">Sem confirmação</strong></span></div>'+renderSynthesis();
+
+  // Flash feedback
+  var btn = document.getElementById('btn-save-edit');
+  if(btn){ btn.textContent='✓ Salvo!'; btn.style.background='var(--green)'; setTimeout(function(){ btn.innerHTML='&#10003; Salvar e Atualizar Dashboard'; btn.style.background='var(--accent)'; },1800); }
+}
+
+// Init editor when tab opens
+document.addEventListener('click', function(e){
+  if(e.target.dataset && e.target.dataset.target === 'dedit') {
+    setTimeout(renderEditor, 50);
+  }
+});
+
+// Clicks
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.day-block').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
