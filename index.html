@@ -75,7 +75,7 @@
 <body>
 <header>
   <div><div class="logo"><span>Daily Scrum</span>ARKEY</div></div>
-  <div class="header-meta"><strong>Período analisado</strong>26/03 → 10/04/2026</div>
+  <div class="header-meta"><strong>Período analisado</strong>26/03 → 15/04/2026</div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -121,6 +121,21 @@ var days = [
     {person:'gabriel', ontem:['Croqui contrapiso (Jayme)','Medição da civil (Jayme)','Aporte mensal (parcial)','Visitas nas obras','Início BR3 APxpress'],hoje:['Término do aporte mensal (Jayme)','Estudo/atualizações de cronograma','Croqui de contrapiso para rampa (Jayme)','Atualização de checklist BR3 (se der tempo)'],bloqueios:['Croqui da rampa: precisa do desnível das baldrames e definição dos níveis']},
     {person:'flaviana',ontem:['Acompanhamento de APP – Valcir (sem avanço)','Preenchimento de Registros (contínuo)'],hoje:['Revisão de notas fiscais no Vobi – Gladis e Jayme'],bloqueios:['Dificuldade em encontrar as notas fiscais']},
     {person:'helena',  ontem:['Visita nas obras','Realizar diário de obras','Informar registros no grupo de Adm Contratual','Solicitações de compras: brita, régua, hidráulica e tijolo','Cotações: brita, régua, hidráulica e tijolo','Acompanhar Jaison eletricista (obra Jayme – tarde)','Levantar informações para aporte do Jayme'],hoje:['Visita nas obras','Realizar diário de obras','Compra de brita, régua de requadro e tijolo','Finalizar ficha de verificação – contrapiso Jonas','Reunião Semanal','Medições no Vobi'],bloqueios:['Pagamento da brita do Jayme','Decisão de fornecedor da régua de requadro','Aguardando retorno dos orçamentos de hidráulica e tijolo']},
+  ]},
+  {id:'d13abr',label:'13/04',fullDate:'Segunda-feira, 13/04/2026',members:[
+    {person:'gabriel', ontem:[],hoje:['Estudo de planejamento e meios de atualização geral','Finalização de estudo de locação BR3 Express','Reunião com BR3 (apresentação do estudo de locação)'],bloqueios:[]},
+    {person:'flaviana',ontem:[],hoje:['Visita a obra para auxílio na medição da laje','Teste no Claude AI para documentação de registros'],bloqueios:[]},
+    {person:'helena',  ontem:[],hoje:['Visita nas obras','Realizar diário de obras','Informar registros no grupo de Adm Contratual','Acompanhar encanador e climatização na obra do Jayme','Iniciar conferência de esquadro no Gilberto','Finalizar conferências no LSF do Jonas','Levantar espessura de laje e níveis da N2 do Jayme'],bloqueios:[]},
+  ]},
+  {id:'d14abr',label:'14/04',fullDate:'Terça-feira, 14/04/2026',members:[
+    {person:'gabriel', ontem:['Estudo de locação BR3','Estudo de planejamento'],hoje:['Estudo de locação BR3','Estudo de planejamento'],bloqueios:[]},
+    {person:'flaviana',ontem:['Conferência no andamento da ligação CELESC sala nova','Continuação de testes no Claude para documentação de registros','Protocolo FUNAT – Valcir ainda sem andamento'],hoje:['Recolhimento de documentos e abertura de protocolo de alvará de construção Anne e Henrique'],bloqueios:['Falta projetos complementares em PDF e ART de execução (Anne e Henrique)','Aguardando orientação sobre organização do financeiro Arkey para entrada da nova colaboradora']},
+    {person:'helena',  ontem:['Visita nas obras','Realizado diário de obras','Realizado compra de compound e negociado material hidráulico (Jayme)','Continuado conferências no LSF do Gilberto','Conferência de ferragem no Jayme'],hoje:['Visita nas obras','Realizar diário de obras','Realizar compra de tijolo, tela, pino e pólvora e material hidráulico (Jayme)','Realizar solicitação da fossa do Gilberto','Realizar negociação de rufos para Jonas e Gilberto'],bloqueios:['Aguardando retorno sobre compra de hidráulica do Jayme (pacote completo ou necessidade do momento)','Divergência entre projeto hidráulico do Gilberto e o que será executado — necessário análise']},
+  ]},
+  {id:'d15abr',label:'15/04',fullDate:'Quarta-feira, 15/04/2026',members:[
+    {person:'gabriel', ontem:['Estudo de locação BR3','Estudo de planejamento'],hoje:['Estudo de locação BR3','Estudo de planejamento'],bloqueios:[]},
+    {person:'flaviana',ontem:['Recolhimento de documentos e abertura de protocolo de alvará de construção Anne e Henrique'],hoje:[],bloqueios:['Falta projetos complementares em PDF e ART de execução (Anne e Henrique)','Aguardando orientação sobre organização do financeiro Arkey para entrada da nova colaboradora']},
+    {person:'helena',  ontem:['Visita nas obras','Realizar diário de obras','Realizar compra de tijolo, tela, pino e pólvora e material hidráulico (Jayme)','Realizar solicitação da fossa do Gilberto','Realizar negociação de rufos para Jonas e Gilberto'],hoje:[],bloqueios:['Aguardando retorno sobre compra de hidráulica do Jayme','Divergência entre projeto hidráulico do Gilberto e o que será executado']},
   ]},
 ];
 
@@ -170,6 +185,27 @@ var synthesis = [
      {person:'flaviana',tasks:[{task:'Revisão de notas fiscais no Vobi – Gladis e Jayme',s:'nc'}]},
      {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Compra de brita, régua de requadro e tijolo',s:'nc'},{task:'Finalizar ficha de verificação – contrapiso Jonas',s:'nc'},{task:'Reunião Semanal',s:'nc'},{task:'Medições no Vobi',s:'nc'}]},
    ],bloqueios:[{who:'Gabriel',text:'Croqui da rampa: precisa do desnível das baldrames e definição dos níveis'},{who:'Flaviana',text:'Dificuldade em encontrar as notas fiscais'},{who:'Helena',text:'Pagamento da brita do Jayme pendente'},{who:'Helena',text:'Decisão de fornecedor da régua de requadro'},{who:'Helena',text:'Aguardando retorno dos orçamentos de hidráulica e tijolo'}]},
+
+  {label:'13/04',fullDate:'Segunda-feira, 13/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Estudo de planejamento e meios de atualização geral',s:'done'},{task:'Finalização de estudo de locação BR3 Express',s:'done'},{task:'Reunião com BR3 (apresentação do estudo de locação)',s:'done'}]},
+     {person:'flaviana',tasks:[{task:'Visita a obra para auxílio na medição da laje',s:'done'},{task:'Teste no Claude AI para documentação de registros',s:'done'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Informar registros no grupo de Adm Contratual',s:'done'},{task:'Acompanhar encanador e climatização na obra do Jayme',s:'done'},{task:'Iniciar conferência de esquadro no Gilberto',s:'done'},{task:'Finalizar conferências no LSF do Jonas',s:'done'},{task:'Levantar espessura de laje e níveis da N2 do Jayme',s:'done'}]},
+   ],bloqueios:[]},
+
+  {label:'14/04',fullDate:'Terça-feira, 14/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Estudo de locação BR3',s:'done'},{task:'Estudo de planejamento',s:'done'}]},
+     {person:'flaviana',tasks:[{task:'Conferência no andamento da ligação CELESC sala nova',s:'done'},{task:'Continuação de testes no Claude para documentação de registros',s:'done'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Realizar compra de compound e negociar material hidráulico (Jayme)',s:'done'},{task:'Continuar conferências no LSF do Gilberto',s:'done'},{task:'Conferência de ferragem no Jayme',s:'done'},{task:'Realizar solicitação da fossa do Gilberto',s:'nc'}]},
+   ],bloqueios:[{who:'Flaviana',text:'Protocolo FUNAT – Valcir ainda sem andamento'},{who:'Helena',text:'Aguardando retorno sobre compra de hidráulica do Jayme (pacote completo ou necessidade do momento)'},{who:'Helena',text:'Divergência entre projeto hidráulico do Gilberto e o que será executado — necessário análise'}]},
+
+  {label:'15/04',fullDate:'Quarta-feira, 15/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Estudo de locação BR3',s:'nc'},{task:'Estudo de planejamento',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Recolhimento de documentos e abertura de protocolo de alvará (Anne e Henrique)',s:'nc'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'nc'},{task:'Realizar diário de obras',s:'nc'},{task:'Compra de tijolo, tela, pino e pólvora e material hidráulico (Jayme)',s:'nc'},{task:'Solicitação da fossa do Gilberto',s:'nc'},{task:'Negociação de rufos para Jonas e Gilberto',s:'nc'}]},
+   ],bloqueios:[{who:'Flaviana',text:'Falta projetos complementares em PDF e ART de execução (Anne e Henrique)'},{who:'Flaviana',text:'Aguardando orientação sobre organização do financeiro Arkey para entrada da nova colaboradora'},{who:'Helena',text:'Aguardando retorno sobre compra de hidráulica do Jayme'},{who:'Helena',text:'Divergência entre projeto hidráulico do Gilberto e o que será executado'}]},
 ];
 
 var draggedTasks = [
@@ -184,15 +220,16 @@ var draggedTasks = [
 ];
 
 var recurringBlocks = [
-  {text:'APP Valcir – declaração sem resposta/avanço',           days:['06/04','07/04','08/04','09/04'],who:'Flaviana',count:4},
-  {text:'Falta de complementos nos Registros de Ocorrências',    days:['07/04','08/04'],who:'Flaviana',count:2},
-  {text:'Compras/pagamentos pendentes (brita, régua, hidráulica)',days:['09/04','10/04'],who:'Helena',count:2},
+  {text:'APP / FUNAT Valcir – declaração sem resposta/avanço',            days:['06/04','07/04','08/04','09/04','14/04','15/04'],who:'Flaviana',count:6},
+  {text:'Falta de complementos nos Registros de Ocorrências',             days:['07/04','08/04'],who:'Flaviana',count:2},
+  {text:'Projeto hidráulico Gilberto – divergência projeto x execução',   days:['14/04','15/04'],who:'Helena',count:2},
+  {text:'Compra/negociação de hidráulica Jayme – decisão pendente',       days:['14/04','15/04'],who:'Helena',count:2},
 ];
 
 var memberStats = {
-  gabriel:  {total:26,done:9, partial:5,noConfirm:12,dragged:5,impedimentos:1},
-  flaviana: {total:14,done:9, partial:0,noConfirm:5, dragged:2,impedimentos:8},
-  helena:   {total:21,done:14,partial:0,noConfirm:7, dragged:1,impedimentos:3},
+  gabriel:  {total:42,done:22,partial:5,noConfirm:15,dragged:5,impedimentos:1},
+  flaviana: {total:22,done:14,partial:0,noConfirm:8, dragged:2,impedimentos:11},
+  helena:   {total:38,done:27,partial:0,noConfirm:11,dragged:1,impedimentos:5},
 };
 
 // ══════════════════════════════════════════════════
@@ -384,7 +421,7 @@ var main = document.getElementById('main');
 
 // Dashboard
 var dashBlock=document.createElement('div'); dashBlock.className='day-block active'; dashBlock.id='ddash';
-dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 10/04/2026</div>'+renderDashboard();
+dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 15/04/2026</div>'+renderDashboard();
 main.appendChild(dashBlock);
 
 // Impedimentos
@@ -556,7 +593,7 @@ function saveEdits() {
   root.querySelectorAll('[data-type="stat"]').forEach(function(inp){ memberStats[inp.dataset.key][inp.dataset.field]=+inp.value; });
 
   // Rebuild affected blocks
-  dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 10/04/2026</div>'+renderDashboard();
+  dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 15/04/2026</div>'+renderDashboard();
   synthBlock.innerHTML='<div class="day-header">Síntese — Planejado vs. Cumprido</div><div style="font-size:12px;color:var(--text2);margin-bottom:22px;display:flex;gap:16px;flex-wrap:wrap"><span>&#10003; <strong style="color:var(--green)">Cumprido</strong></span><span>~ <strong style="color:var(--yellow)">Parcial</strong></span><span>&#8212; <strong style="color:#555">Sem confirmação</strong></span></div>'+renderSynthesis();
 
   // Flash feedback
