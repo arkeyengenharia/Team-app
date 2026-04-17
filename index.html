@@ -75,7 +75,7 @@
 <body>
 <header>
   <div><div class="logo"><span>Daily Scrum</span>ARKEY</div></div>
-  <div class="header-meta"><strong>Período analisado</strong>26/03 → 15/04/2026</div>
+  <div class="header-meta"><strong>Período analisado</strong>26/03 → 16/04/2026</div>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
@@ -133,9 +133,14 @@ var days = [
     {person:'helena',  ontem:['Visita nas obras','Realizado diário de obras','Realizado compra de compound e negociado material hidráulico (Jayme)','Continuado conferências no LSF do Gilberto','Conferência de ferragem no Jayme'],hoje:['Visita nas obras','Realizar diário de obras','Realizar compra de tijolo, tela, pino e pólvora e material hidráulico (Jayme)','Realizar solicitação da fossa do Gilberto','Realizar negociação de rufos para Jonas e Gilberto'],bloqueios:['Aguardando retorno sobre compra de hidráulica do Jayme (pacote completo ou necessidade do momento)','Divergência entre projeto hidráulico do Gilberto e o que será executado — necessário análise']},
   ]},
   {id:'d15abr',label:'15/04',fullDate:'Quarta-feira, 15/04/2026',members:[
-    {person:'gabriel', ontem:['Estudo de locação BR3','Estudo de planejamento'],hoje:['Estudo de locação BR3','Estudo de planejamento'],bloqueios:[]},
-    {person:'flaviana',ontem:['Recolhimento de documentos e abertura de protocolo de alvará de construção Anne e Henrique'],hoje:[],bloqueios:['Falta projetos complementares em PDF e ART de execução (Anne e Henrique)','Aguardando orientação sobre organização do financeiro Arkey para entrada da nova colaboradora']},
-    {person:'helena',  ontem:['Visita nas obras','Realizar diário de obras','Realizar compra de tijolo, tela, pino e pólvora e material hidráulico (Jayme)','Realizar solicitação da fossa do Gilberto','Realizar negociação de rufos para Jonas e Gilberto'],hoje:[],bloqueios:['Aguardando retorno sobre compra de hidráulica do Jayme','Divergência entre projeto hidráulico do Gilberto e o que será executado']},
+    {person:'gabriel', ontem:['Finalização de etapa: implantação BR3 Express','Memorial de cálculo / Diagrama','Correções (parcial) arquivo arquitetura Jayme'],hoje:['Correções arquivo arquitetura Jayme','Definição de pranchas a imprimir (Jayme)','Continuar BR3 Express após aprovação/correções (Guilherme)'],bloqueios:['Campo precisa conferir quais pranchas temos lá para fazer a separação do que é preciso']},
+    {person:'flaviana',ontem:['Croqui de medidas de espessura de laje N2 e de nível','Recolhimento de documentos e abertura de protocolo de alvará – Anne e Henrique (não concluído – projetos complementares não recebidos)','Preenchimento de relatório de ocorrência referente à laje N2 e cobrança de anexos','Protocolo FUNAT – Valcir ainda sem andamento'],hoje:['Finalizar anexos de registro de ocorrência Jayme sobre laje N2','Finalizar abertura de protocolo Alvará Anne e Henrique'],bloqueios:['Falta projetos complementares em PDF e ART de execução (Alvará Anne e Henrique)','Falta imagens para anexar na ocorrência da laje N2 Jayme']},
+    {person:'helena',  ontem:['Visita nas obras','Realizado diário de obras','Realizado compra de tijolo, tela, pino e pólvora e negociando material hidráulico (Jayme)','Continuado conferências no LSF do Gilberto','Orçado EPS','Alinhado detalhes da fossa/filtro do Gilberto – informações necessárias para realizar a compra'],hoje:['Visita nas obras','Realizar diário de obras','Continuar conferências no LSF do Gilberto','Realizar solicitação da fossa do Gilberto','Realizar negociação de rufos para Jonas e Gilberto'],bloqueios:[]},
+  ]},
+  {id:'d16abr',label:'16/04',fullDate:'Quinta-feira, 16/04/2026',members:[
+    {person:'gabriel', ontem:['Correções arquivo arquitetura Jayme','Definição de pranchas a imprimir (Jayme)','Continuar BR3 Express após aprovação/correções (Guilherme)'],hoje:[],bloqueios:['Campo precisa conferir quais pranchas temos lá para fazer a separação do que é preciso']},
+    {person:'flaviana',ontem:['Finalizar anexos de registro de ocorrência Jayme sobre laje N2','Finalizar abertura de protocolo Alvará Anne e Henrique'],hoje:[],bloqueios:['Falta projetos complementares em PDF e ART de execução (Alvará Anne e Henrique)','Falta imagens para anexar na ocorrência da laje N2 Jayme']},
+    {person:'helena',  ontem:['Visita nas obras','Realizar diário de obras','Continuar conferências no LSF do Gilberto','Realizar solicitação da fossa do Gilberto','Realizar negociação de rufos para Jonas e Gilberto'],hoje:[],bloqueios:[]},
   ]},
 ];
 
@@ -202,10 +207,17 @@ var synthesis = [
 
   {label:'15/04',fullDate:'Quarta-feira, 15/04/2026',
    rows:[
-     {person:'gabriel', tasks:[{task:'Estudo de locação BR3',s:'nc'},{task:'Estudo de planejamento',s:'nc'}]},
-     {person:'flaviana',tasks:[{task:'Recolhimento de documentos e abertura de protocolo de alvará (Anne e Henrique)',s:'nc'}]},
-     {person:'helena',  tasks:[{task:'Visita nas obras',s:'nc'},{task:'Realizar diário de obras',s:'nc'},{task:'Compra de tijolo, tela, pino e pólvora e material hidráulico (Jayme)',s:'nc'},{task:'Solicitação da fossa do Gilberto',s:'nc'},{task:'Negociação de rufos para Jonas e Gilberto',s:'nc'}]},
-   ],bloqueios:[{who:'Flaviana',text:'Falta projetos complementares em PDF e ART de execução (Anne e Henrique)'},{who:'Flaviana',text:'Aguardando orientação sobre organização do financeiro Arkey para entrada da nova colaboradora'},{who:'Helena',text:'Aguardando retorno sobre compra de hidráulica do Jayme'},{who:'Helena',text:'Divergência entre projeto hidráulico do Gilberto e o que será executado'}]},
+     {person:'gabriel', tasks:[{task:'Finalização de etapa: implantação BR3 Express',s:'done'},{task:'Memorial de cálculo / Diagrama',s:'done'},{task:'Correções (parcial) arquivo arquitetura Jayme',s:'partial'}]},
+     {person:'flaviana',tasks:[{task:'Croqui de medidas de espessura de laje N2 e de nível',s:'done'},{task:'Recolhimento de documentos e abertura de protocolo de alvará – Anne e Henrique',s:'partial'},{task:'Preenchimento de relatório de ocorrência – laje N2',s:'done'},{task:'Protocolo FUNAT – Valcir (sem andamento)',s:'nc'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'done'},{task:'Realizar diário de obras',s:'done'},{task:'Compra de tijolo, tela, pino e pólvora e negociando hidráulico (Jayme)',s:'done'},{task:'Continuar conferências no LSF do Gilberto',s:'done'},{task:'Orçar EPS',s:'done'},{task:'Alinhar detalhes da fossa/filtro do Gilberto',s:'done'}]},
+   ],bloqueios:[{who:'Gabriel',text:'Campo precisa conferir quais pranchas temos lá para separação do que é preciso'},{who:'Flaviana',text:'Falta projetos complementares em PDF e ART de execução (Alvará Anne e Henrique)'},{who:'Flaviana',text:'Falta imagens para anexar na ocorrência da laje N2 Jayme'},{who:'Flaviana',text:'Protocolo FUNAT – Valcir ainda sem andamento'}]},
+
+  {label:'16/04',fullDate:'Quinta-feira, 16/04/2026',
+   rows:[
+     {person:'gabriel', tasks:[{task:'Correções arquivo arquitetura Jayme',s:'nc'},{task:'Definição de pranchas a imprimir (Jayme)',s:'nc'},{task:'Continuar BR3 Express após aprovação/correções (Guilherme)',s:'nc'}]},
+     {person:'flaviana',tasks:[{task:'Finalizar anexos de registro de ocorrência Jayme – laje N2',s:'nc'},{task:'Finalizar abertura de protocolo Alvará Anne e Henrique',s:'nc'}]},
+     {person:'helena',  tasks:[{task:'Visita nas obras',s:'nc'},{task:'Realizar diário de obras',s:'nc'},{task:'Continuar conferências no LSF do Gilberto',s:'nc'},{task:'Realizar solicitação da fossa do Gilberto',s:'nc'},{task:'Realizar negociação de rufos para Jonas e Gilberto',s:'nc'}]},
+   ],bloqueios:[{who:'Gabriel',text:'Campo precisa conferir quais pranchas temos lá para separação do que é preciso'},{who:'Flaviana',text:'Falta projetos complementares em PDF e ART de execução (Alvará Anne e Henrique)'},{who:'Flaviana',text:'Falta imagens para anexar na ocorrência da laje N2 Jayme'}]},
 ];
 
 var draggedTasks = [
@@ -220,16 +232,17 @@ var draggedTasks = [
 ];
 
 var recurringBlocks = [
-  {text:'APP / FUNAT Valcir – declaração sem resposta/avanço',            days:['06/04','07/04','08/04','09/04','14/04','15/04'],who:'Flaviana',count:6},
-  {text:'Falta de complementos nos Registros de Ocorrências',             days:['07/04','08/04'],who:'Flaviana',count:2},
-  {text:'Projeto hidráulico Gilberto – divergência projeto x execução',   days:['14/04','15/04'],who:'Helena',count:2},
-  {text:'Compra/negociação de hidráulica Jayme – decisão pendente',       days:['14/04','15/04'],who:'Helena',count:2},
+  {text:'APP / FUNAT Valcir – declaração sem resposta/avanço',             days:['06/04','07/04','08/04','09/04','14/04','15/04'],who:'Flaviana',count:6},
+  {text:'Alvará Anne e Henrique – falta projetos complementares em PDF/ART',days:['14/04','15/04','16/04'],who:'Flaviana',count:3},
+  {text:'Falta de complementos nos Registros de Ocorrências',              days:['07/04','08/04'],who:'Flaviana',count:2},
+  {text:'Pranchas a imprimir – campo precisa confirmar o que temos',       days:['15/04','16/04'],who:'Gabriel',count:2},
+  {text:'Projeto hidráulico Gilberto – divergência projeto x execução',    days:['14/04','15/04'],who:'Helena',count:2},
 ];
 
 var memberStats = {
-  gabriel:  {total:42,done:22,partial:5,noConfirm:15,dragged:5,impedimentos:1},
-  flaviana: {total:22,done:14,partial:0,noConfirm:8, dragged:2,impedimentos:11},
-  helena:   {total:38,done:27,partial:0,noConfirm:11,dragged:1,impedimentos:5},
+  gabriel:  {total:47,done:25,partial:6,noConfirm:16,dragged:6,impedimentos:2},
+  flaviana: {total:28,done:16,partial:2,noConfirm:10,dragged:3,impedimentos:13},
+  helena:   {total:43,done:33,partial:0,noConfirm:10,dragged:1,impedimentos:5},
 };
 
 // ══════════════════════════════════════════════════
@@ -421,7 +434,7 @@ var main = document.getElementById('main');
 
 // Dashboard
 var dashBlock=document.createElement('div'); dashBlock.className='day-block active'; dashBlock.id='ddash';
-dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 15/04/2026</div>'+renderDashboard();
+dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 16/04/2026</div>'+renderDashboard();
 main.appendChild(dashBlock);
 
 // Impedimentos
@@ -593,7 +606,7 @@ function saveEdits() {
   root.querySelectorAll('[data-type="stat"]').forEach(function(inp){ memberStats[inp.dataset.key][inp.dataset.field]=+inp.value; });
 
   // Rebuild affected blocks
-  dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 15/04/2026</div>'+renderDashboard();
+  dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 16/04/2026</div>'+renderDashboard();
   synthBlock.innerHTML='<div class="day-header">Síntese — Planejado vs. Cumprido</div><div style="font-size:12px;color:var(--text2);margin-bottom:22px;display:flex;gap:16px;flex-wrap:wrap"><span>&#10003; <strong style="color:var(--green)">Cumprido</strong></span><span>~ <strong style="color:var(--yellow)">Parcial</strong></span><span>&#8212; <strong style="color:#555">Sem confirmação</strong></span></div>'+renderSynthesis();
 
   // Flash feedback
