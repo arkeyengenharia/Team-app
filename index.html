@@ -23,6 +23,41 @@
   .tab-btn{background:none;border:1px solid var(--border);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;white-space:nowrap;transition:all .2s;}
   .tab-btn:hover{border-color:var(--accent);color:var(--accent);}
   .tab-btn.active{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600;}
+  /* Filtro por pessoa */
+  #pessoa-bar{display:flex;align-items:center;gap:6px;padding:8px 30px;background:#141414;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  #pessoa-bar label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-right:2px;}
+  .pessoa-pill{background:none;border:1px solid var(--border);color:var(--text2);padding:3px 12px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;white-space:nowrap;transition:all .2s;}
+  .pessoa-pill:hover{border-color:var(--accent);color:var(--accent);}
+  .pessoa-pill.active{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600;}
+  .pessoa-pill.av-gabriel.active{background:#2a3a5c;border-color:#5291e0;color:#7eaaff;}
+  .pessoa-pill.av-flaviana.active{background:#3a2a5c;border-color:#c47eff;color:#c47eff;}
+  .pessoa-pill.av-helena.active{background:#2a4a35;border-color:#52c97a;color:#7edda0;}
+  /* Obras */
+  .obra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:28px;}
+  .obra-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+  .obra-card:hover{border-color:#555;}
+  .obra-card.active-obra{border-color:var(--accent);}
+  .obra-header{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+  .obra-nome{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;}
+  .obra-tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;}
+  .obra-body{padding:13px 16px;}
+  .obra-stat-row{display:flex;gap:10px;margin-bottom:10px;}
+  .obra-stat{flex:1;text-align:center;}
+  .obra-stat-val{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;}
+  .obra-stat-lbl{font-size:10px;color:var(--text2);}
+  .obra-membros{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;}
+  .obra-membro-tag{font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid var(--border);color:var(--text2);}
+  .obra-imp{background:#1a1212;border:1px solid #3d2020;border-radius:6px;padding:5px 9px;margin-top:5px;font-size:11px;color:#e07070;}
+  .obra-timeline{margin-top:10px;}
+  .obra-tl-item{display:flex;gap:7px;padding:4px 0;border-bottom:1px solid #1a1a1a;font-size:11px;color:var(--text2);}
+  .obra-tl-date{color:var(--muted);white-space:nowrap;width:38px;flex-shrink:0;}
+  .obra-tl-who{flex-shrink:0;}
+  /* Filtro de obra ativo */
+  .obra-filtro-bar{display:none;align-items:center;gap:8px;padding:8px 30px;background:#1a1a10;border-bottom:1px solid #3d3020;flex-wrap:wrap;}
+  .obra-filtro-bar.visible{display:flex;}
+  .obra-filtro-bar span{font-size:12px;color:var(--accent2);}
+  .btn-clear-obra{background:none;border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:10px;cursor:pointer;font-size:11px;}
+  .btn-clear-obra:hover{border-color:var(--red);color:var(--red);}
   main{padding:26px 30px;max-width:1400px;}
   .day-block{display:none;}.day-block.active{display:block;}
   .day-header{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:20px;color:var(--text);display:flex;align-items:center;gap:12px;}
@@ -78,6 +113,18 @@
   <div class="header-meta"><strong>Período analisado</strong>26/03 → 16/04/2026</div>
 </header>
 <nav id="nav"></nav>
+<div id="pessoa-bar">
+  <label>Ver:</label>
+  <button class="pessoa-pill active" onclick="setPessoa('todos',this)">Toda a equipe</button>
+  <button class="pessoa-pill av-gabriel" onclick="setPessoa('gabriel',this)">Gabriel</button>
+  <button class="pessoa-pill av-flaviana" onclick="setPessoa('flaviana',this)">Flaviana</button>
+  <button class="pessoa-pill av-helena" onclick="setPessoa('helena',this)">Helena</button>
+</div>
+<div class="obra-filtro-bar" id="obra-filtro-bar">
+  <span>🏗 Filtrando por obra:</span>
+  <strong id="obra-filtro-nome" style="color:var(--accent)"></strong>
+  <button class="btn-clear-obra" onclick="clearObraFiltro()">✕ Limpar filtro</button>
+</div>
 <main id="main"></main>
 <script>
 // ══════════════════════════════════════════════════
@@ -311,7 +358,7 @@ function renderSynthesis(){
   synthesis.forEach(function(d){
     var tot=0,dn=0,pt=0,nc=0;
     d.rows.forEach(function(r){r.tasks.forEach(function(t){tot++;if(t.s==='done')dn++;else if(t.s==='partial')pt++;else nc++;});});
-    h+='<div style="margin-bottom:36px"><div class="day-header" style="font-size:16px">'+d.fullDate+'</div>';
+    h+='<div class="synth-day" style="margin-bottom:36px"><div class="day-header" style="font-size:16px">'+d.fullDate+'</div>';
     h+='<div class="summary-bar" style="margin-bottom:14px">';
     h+='<div class="stat-chip"><span class="stat-num" style="color:var(--green)">'+dn+'</span><span class="stat-lbl">Cumpridas</span></div>';
     h+='<div class="stat-chip"><span class="stat-num" style="color:var(--yellow)">'+pt+'</span><span class="stat-lbl">Parciais</span></div>';
@@ -321,7 +368,7 @@ function renderSynthesis(){
     h+='</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px;margin-bottom:12px">';
     d.rows.forEach(function(r){
       var p=people[r.person];
-      h+='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden"><div style="padding:8px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px"><div class="avatar '+p.avClass+'" style="width:22px;height:22px;font-size:8px">'+p.initials+'</div><span style="font-family:Syne,sans-serif;font-weight:600;font-size:12px">'+p.name+'</span></div><div style="padding:7px 13px">';
+      h+='<div class="synth-row" data-pessoa="'+r.person+'" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden"><div style="padding:8px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px"><div class="avatar '+p.avClass+'" style="width:22px;height:22px;font-size:8px">'+p.initials+'</div><span style="font-family:Syne,sans-serif;font-weight:600;font-size:12px">'+p.name+'</span></div><div style="padding:7px 13px">';
       r.tasks.forEach(function(t){
         h+='<div style="display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid #1a1a1a">'+sIcon(t.s)+'<span style="font-size:12px;color:'+(t.s==='done'?'var(--text2)':t.s==='partial'?'#c8a840':'#555')+';flex:1">'+t.task+'</span>'+sLabel(t.s)+'</div>';
       });
@@ -427,6 +474,296 @@ function renderDashboard(){
 }
 
 // ══════════════════════════════════════════════════
+// OBRAS
+// ══════════════════════════════════════════════════
+var obras = [
+  {
+    id:'br3domus', nome:'BR3 Domus', tipo:'Obra',
+    cor:'#2a4a5c', corText:'#7ecfff', tag:'Checklist Final',
+    keywords:['BR3','Domus','BR3 Domus','checklist BR3','RDO','aporte','Pacheco'],
+    membros:['gabriel','helena'],
+    descricao:'Acompanhamento final de obra — checklists, RDOs, visitas e medições.',
+  },
+  {
+    id:'br3express', nome:'BR3 Express', tipo:'Projeto',
+    cor:'#2a3a5c', corText:'#7eaaff', tag:'Implantação',
+    keywords:['BR3 Express','APxpress','locação BR3','implantação BR3','Guilherme'],
+    membros:['gabriel'],
+    descricao:'Projeto de implantação — estudo de locação, memorial de cálculo, pranchas.',
+  },
+  {
+    id:'jonas', nome:'Jonas', tipo:'Obra',
+    cor:'#3a2a5c', corText:'#c47eff', tag:'Acompanhamento',
+    keywords:['Jonas','LSF Jonas','contrapiso Jonas','conferências Jonas','rufos Jonas'],
+    membros:['gabriel','helena'],
+    descricao:'Acompanhamento de obra — LSF, contrapiso, paginação de telhas, rufos.',
+  },
+  {
+    id:'gilberto', nome:'Gilberto', tipo:'Obra',
+    cor:'#2a4a35', corText:'#7edda0', tag:'Acompanhamento',
+    keywords:['Gilberto','LSF Gilberto','esquadro Gilberto','fossa Gilberto','EPS','rufos Gilberto','contenção','pedra'],
+    membros:['gabriel','helena','flaviana'],
+    descricao:'Acompanhamento de obra — LSF, conferências de esquadro, fossa/filtro, rufos.',
+  },
+  {
+    id:'jayme', nome:'Jayme', tipo:'Obra',
+    cor:'#4a3a2a', corText:'#ffc07e', tag:'Acompanhamento',
+    keywords:['Jayme','hidráulico Jayme','laje N2','ferragem Jayme','eletricista','Jaison','N2','aporte Jayme','croqui Jayme'],
+    membros:['gabriel','helena','flaviana'],
+    descricao:'Acompanhamento de obra — hidráulica, ferragem, laje N2, eletricidade.',
+  },
+  {
+    id:'anne', nome:'Anne e Henrique', tipo:'Licença',
+    cor:'#4a2a3a', corText:'#ff7eb3', tag:'Alvará',
+    keywords:['Anne','Henrique','alvará','protocolo alvará'],
+    membros:['flaviana'],
+    descricao:'Abertura de alvará de construção — protocolo e documentação.',
+  },
+  {
+    id:'valcir', nome:'Valcir', tipo:'Licença',
+    cor:'#3d2020', corText:'#e07070', tag:'FUNAT/APP',
+    keywords:['Valcir','FUNAT','APP','declaração de informação','Mundo steel','Mundo Steel'],
+    membros:['flaviana'],
+    descricao:'Regularização FUNAT e declaração de APP.',
+  },
+];
+
+// Mapa tarefa → obra
+function detectarObra(texto) {
+  if (!texto) return [];
+  var found = [];
+  obras.forEach(function(o) {
+    for (var k=0; k<o.keywords.length; k++) {
+      if (texto.toLowerCase().indexOf(o.keywords[k].toLowerCase()) !== -1) {
+        if (found.indexOf(o.id) === -1) found.push(o.id);
+        break;
+      }
+    }
+  });
+  return found;
+}
+
+// Coletar todas as atividades por obra
+function getObraStats() {
+  var stats = {};
+  obras.forEach(function(o){ stats[o.id]={atividades:[],impedimentos:[],membros:{},ultimaData:null}; });
+
+  // Varrer synthesis
+  synthesis.forEach(function(d) {
+    d.rows.forEach(function(r) {
+      r.tasks.forEach(function(t) {
+        var oIds = detectarObra(t.task);
+        oIds.forEach(function(oid) {
+          if (!stats[oid]) return;
+          stats[oid].atividades.push({task:t.task, s:t.s, data:d.label, person:r.person});
+          stats[oid].membros[r.person] = true;
+          stats[oid].ultimaData = d.label;
+        });
+      });
+      // também varrer ontem/hoje dos days
+    });
+    d.bloqueios.forEach(function(b) {
+      var oIds = detectarObra(b.text);
+      oIds.forEach(function(oid) {
+        if (!stats[oid]) return;
+        stats[oid].impedimentos.push({text:b.text, who:b.who, data:d.label});
+      });
+    });
+  });
+
+  // Varrer days para textos livres
+  days.forEach(function(d) {
+    d.members.forEach(function(m) {
+      var allTexts = (m.hoje||[]).concat(m.ontem||[]);
+      allTexts.forEach(function(txt) {
+        var oIds = detectarObra(txt);
+        oIds.forEach(function(oid) {
+          if (!stats[oid]) return;
+          stats[oid].membros[m.person] = true;
+        });
+      });
+    });
+  });
+
+  return stats;
+}
+
+// ── FILTRO POR PESSOA ────────────────────────────────
+var filtroAtivo = 'todos';
+var obraFiltroAtivo = null;
+
+function setPessoa(key, btn) {
+  filtroAtivo = key;
+  document.querySelectorAll('.pessoa-pill').forEach(function(p){p.classList.remove('active');});
+  btn.classList.add('active');
+  aplicarFiltros();
+}
+
+function setObraFiltro(obraId) {
+  obraFiltroAtivo = obraId;
+  var o = obras.find(function(x){return x.id===obraId;});
+  document.getElementById('obra-filtro-bar').classList.add('visible');
+  document.getElementById('obra-filtro-nome').textContent = o ? o.nome : '';
+  aplicarFiltros();
+}
+
+function clearObraFiltro() {
+  obraFiltroAtivo = null;
+  document.getElementById('obra-filtro-bar').classList.remove('visible');
+  aplicarFiltros();
+}
+
+function aplicarFiltros() {
+  // Nos day-blocks: mostrar/ocultar cards por pessoa e por obra
+  days.forEach(function(d) {
+    var block = document.getElementById(d.id);
+    if (!block) return;
+    var cards = block.querySelectorAll('.card');
+    cards.forEach(function(card) {
+      var pessoa = card.dataset.pessoa;
+      var obras_card = (card.dataset.obras||'').split(',');
+      var mostraPessoa = filtroAtivo === 'todos' || pessoa === filtroAtivo;
+      var mostraObra = !obraFiltroAtivo || obras_card.indexOf(obraFiltroAtivo) !== -1;
+      card.style.display = (mostraPessoa && mostraObra) ? '' : 'none';
+    });
+  });
+
+  // Na síntese: mostrar/ocultar rows por pessoa
+  document.querySelectorAll('.synth-row').forEach(function(row) {
+    var pessoa = row.dataset.pessoa;
+    row.style.display = (filtroAtivo === 'todos' || pessoa === filtroAtivo) ? '' : 'none';
+  });
+
+  // Nos day-headers do synth, ocultar dia se todas as rows estiverem ocultas
+  document.querySelectorAll('.synth-day').forEach(function(day) {
+    var rows = day.querySelectorAll('.synth-row');
+    var algumVisivel = false;
+    rows.forEach(function(r){if(r.style.display!=='none') algumVisivel=true;});
+    day.style.display = algumVisivel ? '' : 'none';
+  });
+}
+
+// ── RENDER OBRAS ────────────────────────────────────
+function renderObras() {
+  var stats = getObraStats();
+  var html = '';
+
+  // Filtro de obras no topo
+  html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px">';
+  obras.forEach(function(o) {
+    html += '<button data-obra-id="'+o.id+'" onclick="setObraFiltro(this.dataset.obraId)" style="background:'+o.cor+';border:1px solid '+o.corText+'33;color:'+o.corText+';padding:4px 12px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:600">'+o.nome+'</button>';
+  });
+  html += '</div>';
+
+  html += '<div class="obra-grid">';
+  obras.forEach(function(o) {
+    var st = stats[o.id];
+    var total = st.atividades.length;
+    var done  = st.atividades.filter(function(a){return a.s==='done';}).length;
+    var nc    = st.atividades.filter(function(a){return a.s==='nc';}).length;
+    var impsAbertos = st.impedimentos.length;
+    var pct   = total > 0 ? Math.round(done/total*100) : 0;
+    var membrosArr = Object.keys(st.membros);
+
+    html += '<div class="obra-card" data-obra-id="'+o.id+'" onclick="setObraFiltro(this.dataset.obraId)">';
+    html += '<div class="obra-header">';
+    html += '<div><div class="obra-nome" style="color:'+o.corText+'">'+o.nome+'</div><div style="font-size:11px;color:var(--text2);margin-top:2px">'+o.descricao+'</div></div>';
+    html += '<span class="obra-tag" style="background:'+o.cor+';color:'+o.corText+'">'+o.tag+'</span>';
+    html += '</div>';
+    html += '<div class="obra-body">';
+
+    // Stats
+    html += '<div class="obra-stat-row">';
+    html += '<div class="obra-stat"><div class="obra-stat-val" style="color:var(--blue)">'+total+'</div><div class="obra-stat-lbl">atividades</div></div>';
+    html += '<div class="obra-stat"><div class="obra-stat-val" style="color:'+( pct>=70?'var(--green)':pct>=40?'var(--yellow)':'var(--red)')+'">'+pct+'%</div><div class="obra-stat-lbl">cumprimento</div></div>';
+    html += '<div class="obra-stat"><div class="obra-stat-val" style="color:var(--red)">'+impsAbertos+'</div><div class="obra-stat-lbl">impedimentos</div></div>';
+    html += '</div>';
+
+    // Barra de progresso
+    var pDone = total>0?Math.round(done/total*100):0;
+    var pNc   = total>0?Math.round(nc/total*100):0;
+    html += '<div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;display:flex;margin-bottom:10px">';
+    html += '<div style="width:'+pDone+'%;background:var(--green)"></div>';
+    html += '<div style="width:'+pNc+'%;background:var(--border)"></div>';
+    html += '</div>';
+
+    // Membros
+    if (membrosArr.length) {
+      html += '<div class="obra-membros">';
+      membrosArr.forEach(function(key) {
+        var p = people[key];
+        if (!p) return;
+        html += '<div class="avatar '+p.avClass+'" style="width:22px;height:22px;font-size:8px" title="'+p.name+'">'+p.initials+'</div>';
+      });
+      html += '</div>';
+    }
+
+    // Última atividade
+    if (st.ultimaData) html += '<div style="font-size:10px;color:var(--muted);margin-top:8px">Última atividade: '+st.ultimaData+'</div>';
+
+    // Impedimentos ativos
+    if (st.impedimentos.length) {
+      html += '<div style="margin-top:10px">';
+      // Mostrar só os 2 mais recentes
+      st.impedimentos.slice(-2).forEach(function(imp) {
+        html += '<div class="obra-imp">⚠ '+escHtml(imp.text)+'</div>';
+      });
+      html += '</div>';
+    }
+
+    // Timeline últimas atividades
+    if (st.atividades.length) {
+      html += '<div class="obra-timeline" style="margin-top:10px">';
+      html += '<div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Últimas atividades</div>';
+      var recentes = st.atividades.slice(-4).reverse();
+      recentes.forEach(function(a) {
+        var p = people[a.person];
+        html += '<div class="obra-tl-item">';
+        html += '<span class="obra-tl-date">'+a.data+'</span>';
+        html += '<div class="avatar '+p.avClass+'" style="width:16px;height:16px;font-size:6px;flex-shrink:0">'+p.initials+'</div>';
+        html += '<span style="flex:1">'+escHtml(a.task)+'</span>';
+        html += '<span style="flex-shrink:0">'+sIcon(a.s)+'</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    html += '</div></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+// ── OBRAS NO DASHBOARD ──────────────────────────────
+function renderDashboardObras() {
+  var stats = getObraStats();
+  var html = '<div style="font-family:Syne,sans-serif;font-weight:700;font-size:15px;margin-bottom:14px;color:var(--text)">Indicadores por Obra</div>';
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:28px">';
+  obras.forEach(function(o) {
+    var st = stats[o.id];
+    var total = st.atividades.length;
+    var done  = st.atividades.filter(function(a){return a.s==='done';}).length;
+    var imps  = st.impedimentos.length;
+    var pct   = total > 0 ? Math.round(done/total*100) : 0;
+    var cor   = pct>=70?'var(--green)':pct>=40?'var(--yellow)':'var(--red)';
+    if (!total && !imps) return;
+    html += '<div data-obra-id="'+o.id+'" onclick="setObraFiltro(this.dataset.obraId)" style="background:var(--surface);border:1px solid '+o.corText+'33;border-left:3px solid '+o.corText+';border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .2s">';
+    html += '<div style="font-family:Syne,sans-serif;font-weight:700;font-size:12px;color:'+o.corText+';margin-bottom:8px">'+o.nome+'</div>';
+    html += '<div style="display:flex;gap:10px;margin-bottom:7px">';
+    html += '<div style="text-align:center;flex:1"><div style="font-family:Syne,sans-serif;font-size:16px;font-weight:800;color:'+cor+'">'+pct+'%</div><div style="font-size:10px;color:var(--text2)">cumprimento</div></div>';
+    html += '<div style="text-align:center;flex:1"><div style="font-family:Syne,sans-serif;font-size:16px;font-weight:800;color:var(--blue)">'+total+'</div><div style="font-size:10px;color:var(--text2)">atividades</div></div>';
+    html += '<div style="text-align:center;flex:1"><div style="font-family:Syne,sans-serif;font-size:16px;font-weight:800;color:'+(imps>0?'var(--red)':'var(--green)')+'">'+imps+'</div><div style="font-size:10px;color:var(--text2)">impedimentos</div></div>';
+    html += '</div>';
+    html += '<div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden">';
+    html += '<div style="width:'+pct+'%;height:100%;background:'+cor+';border-radius:2px"></div></div>';
+    if (st.ultimaData) html += '<div style="font-size:10px;color:var(--muted);margin-top:5px">Última: '+st.ultimaData+'</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+// ══════════════════════════════════════════════════
 // DOM BUILD — ordem: blocos primeiro, nav depois
 // ══════════════════════════════════════════════════
 var nav  = document.getElementById('nav');
@@ -434,7 +771,7 @@ var main = document.getElementById('main');
 
 // Dashboard
 var dashBlock=document.createElement('div'); dashBlock.className='day-block active'; dashBlock.id='ddash';
-dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 16/04/2026</div>'+renderDashboard();
+dashBlock.innerHTML='<div class="day-header">Dashboard de Produtividade — 26/03 a 16/04/2026</div>'+renderDashboard()+renderDashboardObras();
 main.appendChild(dashBlock);
 
 // Impedimentos
@@ -442,7 +779,7 @@ var allBlock=document.createElement('div'); allBlock.className='day-block'; allB
 allBlock.innerHTML='<div class="day-header">Todos os Impedimentos do Período</div>'+renderImpediments();
 main.appendChild(allBlock);
 
-// Síntese
+// Síntese — rebuilding with filter classes
 var synthBlock=document.createElement('div'); synthBlock.className='day-block'; synthBlock.id='dsynth';
 synthBlock.innerHTML='<div class="day-header">Síntese — Planejado vs. Cumprido</div><div style="font-size:12px;color:var(--text2);margin-bottom:22px;display:flex;gap:16px;flex-wrap:wrap"><span>&#10003; <strong style="color:var(--green)">Cumprido</strong></span><span>~ <strong style="color:var(--yellow)">Parcial</strong></span><span>&#8212; <strong style="color:#555">Sem confirmação</strong></span></div>'+renderSynthesis();
 main.appendChild(synthBlock);
@@ -452,13 +789,26 @@ var qBlock=document.createElement('div'); qBlock.className='day-block'; qBlock.i
 qBlock.innerHTML='<div class="day-header">Análise de Qualidade das Informações</div>'+renderQuality()+'<div style="margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px"><div style="font-family:Syne,sans-serif;font-weight:700;font-size:13px;color:var(--accent);margin-bottom:12px">&#128203; Pontos de Atenção por Membro</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">'+[['Gabriel','Frequentemente omite o relato de "Ontem". Evitar expressões de incerteza como "se der tempo" — prefira registrar como impedimento.'],['Flaviana','Melhor da equipe em sinalizar bloqueios. Descrever mais o que foi efetivamente executado, não apenas o acompanhamento.'],['Helena','Ótima aderência ao formato. Quando as tarefas forem rotineiras, sinalizar variações ou pontos de atenção do dia.'],['Geral','O horário limite de 9h30 precisa ser respeitado. Bloqueios devem sempre indicar de quem depende a resolução.']].map(function(row){return '<div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:13px"><div style="font-family:Syne,sans-serif;font-weight:600;font-size:12px;color:var(--accent);margin-bottom:5px">'+row[0]+'</div><div style="font-size:12px;color:var(--text2);line-height:1.6">'+row[1]+'</div></div>';}).join('')+'</div></div>';
 main.appendChild(qBlock);
 
-// Daily por dia
+// Obras block
+var obrasBlock=document.createElement('div'); obrasBlock.className='day-block'; obrasBlock.id='dobras';
+obrasBlock.innerHTML='<div class="day-header">&#127959; Obras</div>'+renderObras();
+main.appendChild(obrasBlock);
+
+// Daily por dia — com data-pessoa e data-obras nos cards
 days.forEach(function(d){
   var block=document.createElement('div'); block.className='day-block'; block.id=d.id;
   var totalTasks=d.members.reduce(function(a,m){return a+(m.hoje?m.hoje.length:0);},0);
   var totalBlocks=d.members.reduce(function(a,m){return a+(m.bloqueios?m.bloqueios.length:0);},0);
   var noOntem=d.members.filter(function(m){return !m.ontem||!m.ontem.length;}).length;
-  block.innerHTML='<div class="day-header">'+d.fullDate+'</div><div class="summary-bar"><div class="stat-chip"><span class="stat-num c-blue">'+d.members.length+'</span><span class="stat-lbl">Membros<br>na daily</span></div><div class="stat-chip"><span class="stat-num c-green">'+totalTasks+'</span><span class="stat-lbl">Tarefas<br>planejadas</span></div><div class="stat-chip"><span class="stat-num c-red">'+totalBlocks+'</span><span class="stat-lbl">Impedimentos<br>identificados</span></div><div class="stat-chip"><span class="stat-num c-yellow">'+noOntem+'</span><span class="stat-lbl">Sem relato<br>de ontem</span></div></div><div class="grid">'+d.members.map(renderCard).join('')+'</div>';
+  var cardsHtml = d.members.map(function(m){
+    // detectar obras deste membro neste dia
+    var allTexts = (m.hoje||[]).concat(m.ontem||[]).concat(m.bloqueios||[]);
+    var obraIds = [];
+    allTexts.forEach(function(t){ detectarObra(t).forEach(function(oid){ if(obraIds.indexOf(oid)===-1) obraIds.push(oid); }); });
+    var cardHtml = renderCard(m);
+    // injetar data-pessoa e data-obras no div.card
+    return cardHtml.replace('<div class="card">', '<div class="card" data-pessoa="'+m.person+'" data-obras="'+obraIds.join(',')+'">');  }).join('');
+  block.innerHTML='<div class="day-header">'+d.fullDate+'</div><div class="summary-bar"><div class="stat-chip"><span class="stat-num c-blue">'+d.members.length+'</span><span class="stat-lbl">Membros<br>na daily</span></div><div class="stat-chip"><span class="stat-num c-green">'+totalTasks+'</span><span class="stat-lbl">Tarefas<br>planejadas</span></div><div class="stat-chip"><span class="stat-num c-red">'+totalBlocks+'</span><span class="stat-lbl">Impedimentos<br>identificados</span></div><div class="stat-chip"><span class="stat-num c-yellow">'+noOntem+'</span><span class="stat-lbl">Sem relato<br>de ontem</span></div></div><div class="grid">'+cardsHtml+'</div>';
   main.appendChild(block);
 });
 
@@ -468,7 +818,7 @@ editBlock.innerHTML='<div class="day-header">&#9998; Editar Dados</div><div id="
 main.appendChild(editBlock);
 
 // Nav
-[['&#127968; Dashboard','ddash',true],['&#9888; Impedimentos','dall',false],['&#128203; Síntese','dsynth',false],['&#128202; Qualidade','dquality',false],['&#9998; Editar Dados','dedit',false]].forEach(function(row){
+[['&#127968; Dashboard','ddash',true],['&#127959; Obras','dobras',false],['&#9888; Impedimentos','dall',false],['&#128203; Síntese','dsynth',false],['&#128202; Qualidade','dquality',false],['&#9998; Editar Dados','dedit',false]].forEach(function(row){
   var btn=document.createElement('button'); btn.className='tab-btn'+(row[2]?' active':''); btn.innerHTML=row[0]; btn.dataset.target=row[1]; nav.appendChild(btn);
 });
 days.forEach(function(d){
@@ -628,8 +978,12 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
     document.querySelectorAll('.day-block').forEach(function(b){b.classList.remove('active');});
     btn.classList.add('active');
     document.getElementById(btn.dataset.target).classList.add('active');
+    if(btn.dataset.target==='dedit') setTimeout(renderEditor,50);
+    setTimeout(aplicarFiltros,10);
   });
 });
+
+function escHtml(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 </script>
 </body>
 </html>
